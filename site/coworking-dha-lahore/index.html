@@ -33,7 +33,7 @@ fbq('init','1023886808844947');fbq('track','PageView');})();</script>
   body { font-family: var(--sf-text); -webkit-font-smoothing: antialiased; color: #1d1d1f; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); overflow-x: clip; max-width: 100%; }
-  .page { padding: 10px; display: flex; flex-direction: column; gap: 20px; max-width: max(1320px, 80vw); margin: 0 auto; }
+  .page { padding: 10px; display: flex; flex-direction: column; gap: 20px; max-width: 1440px; margin: 0 auto; }
   .top { height: calc(100vh - 40px - var(--nav-h)); height: calc(100svh - 40px - var(--nav-h)); display: flex; flex-direction: column; gap: 10px; }
   .boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .box { background: #fff; border-radius: 10px; border: 1px solid #e5e5e5; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.06); padding: clamp(28px, 3.5vw, 48px); min-height: 300px;
@@ -56,8 +56,9 @@ fbq('init','1023886808844947');fbq('track','PageView');})();</script>
           position: sticky; top: 10px; z-index: 10;
           font: 400 14px/1 var(--sf-text); color: #f5f5f7; letter-spacing: -0.01em; }
   .nav .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
-  .nav ul { display: flex; gap: clamp(16px, 2.5vw, 32px); list-style: none; margin: 0; padding: 0; }
+  .nav ul { display: flex; gap: clamp(11px, 1.75vw, 22px); list-style: none; margin: 0; padding: 0; }
   .nav a { color: inherit; text-decoration: none; }
+  .nav > ul > li > a, .nav .menu-btn { font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-weight: 700; }
   .nav .cta { white-space: nowrap; background: #f5f5f7; color: #1d1d1f; font-weight: 500; padding: 10px 18px; border-radius: 10px; }
   @media (max-width: 900px) { .nav ul { display: none; } }
   .hero { position: relative; flex: 1; min-height: 0;
@@ -123,7 +124,10 @@ fbq('init','1023886808844947');fbq('track','PageView');})();</script>
   }
   .nav .logo { display: block; line-height: 0; }
   .nav .logo img { display: block; height: 28px; width: auto; }
-  @media (max-width: 720px) { .nav .logo img { height: 22px; } }
+  .nav .logo { display: flex; align-items: center; gap: 10px; }
+  .nav .logo .logo-mark { height: 32px; width: 32px; }
+  .nav .logo .logo-word { height: 28px; }
+  @media (max-width: 720px) { .nav .logo .logo-mark { height: 28px; width: 28px; } .nav .logo .logo-word { height: 22px; } }
   .box.split { padding: 0; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; }
   .split-text { padding: clamp(48px, 7vw, 96px) clamp(28px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; }
   .split-img { position: relative; min-height: 260px; }
@@ -385,11 +389,19 @@ fbq('init','1023886808844947');fbq('track','PageView');})();</script>
 
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a coworking space in DHA Lahore?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Launchbox is in DHA Phase 5, Lahore, with day passes (PKR 1,500 a day), flexible desks (PKR 15,000 a month), dedicated desks (PKR 22,500 a month) and private cabins."}}, {"@type": "Question", "name": "How much does coworking cost in DHA Lahore?", "acceptedAnswer": {"@type": "Answer", "text": "At Launchbox: day passes PKR 1,500 a day, flexible desks PKR 15,000 a month, dedicated desks PKR 22,500 a month, and private cabins from PKR 20,000 per person a month. All plans include high-speed internet, backup power and tea and coffee. No deposits."}}, {"@type": "Question", "name": "Why is DHA a good location for coworking?", "acceptedAnswer": {"@type": "Answer", "text": "DHA has some of the most reliable power and internet in Lahore, is one of the safest neighbourhoods, and is home to many tech professionals and freelancers. It\u2019s well connected to Gulberg, Model Town, Johar Town and Cantt."}}, {"@type": "Question", "name": "Where exactly is Launchbox?", "acceptedAnswer": {"@type": "Answer", "text": "First Floor, 38-A CCA, Sector C, DHA Phase 5, Lahore."}}, {"@type": "Question", "name": "Do I need a long-term contract?", "acceptedAnswer": {"@type": "Answer", "text": "No. All plans are month-to-month. No deposits, no lock-in, no hidden fees."}}, {"@type": "Question", "name": "Can I work on weekends?", "acceptedAnswer": {"@type": "Answer", "text": "Launchbox is open Monday to Saturday, 9 AM to 9 PM. Private cabin members have 24/7 access."}}, {"@type": "Question", "name": "What internet speed do you offer?", "acceptedAnswer": {"@type": "Answer", "text": "Dedicated high-speed fibre, not shared residential broadband. It handles video calls, large uploads and remote collaboration, and backup power keeps you online during load-shedding."}}, {"@type": "Question", "name": "Can I visit before signing up?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Book a free tour or message us on WhatsApp. No pressure, no commitment."}}]}</script>
+<style id="hero-box">
+  .a-hero-text { margin: clamp(20px, 4vw, 56px); padding: clamp(24px, 2.6vw, 34px); max-width: 520px; gap: 20px;
+                 background: #000; border-radius: 16px; }
+  .a-hero h1 { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.08; max-width: none; }
+  .a-hero p { margin-top: 12px; font-size: 16px; line-height: 1.45; max-width: none; }
+  .a-hero .c-actions a { padding: 13px 18px; font-size: 14px; }
+  @media (max-width: 720px) { .a-hero-text { margin: auto 12px 12px; padding: 22px 20px; gap: 16px; } .a-hero { display: flex; aspect-ratio: auto; min-height: 600px; } }
+</style>
 </head>
 <body>
   <main class="page">
     <nav class="nav">
-      <a class="logo" href="/"><img src="/logo.png" alt="Launchbox"></a>
+      <a class="logo" href="/"><img class="logo-mark" src="/logo-mark.svg" alt="" width="32" height="32"><img class="logo-word" src="/logo-wordmark.png" alt="Launchbox"></a>
       <ul><li><a href="/services">Services</a></li><li class="has-menu"><button class="menu-btn" type="button" aria-haspopup="true">Pricing<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="sub"><li><a href="/day-pass"><strong>Day Pass</strong><span>PKR 1,500 for a full day</span></a></li><li><a href="/flexible-desk"><strong>Flexible Desk</strong><span>PKR 15,000 a month, any free desk</span></a></li><li><a href="/dedicated-desk"><strong>Dedicated Desk</strong><span>PKR 22,500 a month, your own desk</span></a></li><li><a href="/private-cabins"><strong>Private Cabins</strong><span>PKR 20,000 per person, minimum 4</span></a></li><li><a href="/pricing#meeting"><strong>Meeting Rooms</strong><span>By the hour, half day or full day</span></a></li><li><a href="/pricing#events"><strong>Events</strong><span>Workshops, meetups and launches</span></a></li><li><a href="/pricing#custom"><strong>Custom</strong><span>A plan built around your team</span></a></li><li><a href="/pricing"><strong>All pricing</strong><span>Every plan on one page</span></a></li></ul></li><li class="has-menu"><button class="menu-btn" type="button" aria-haspopup="true">Company<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="sub"><li><a href="/about"><strong>About</strong><span>Our story and how we run the space</span></a></li><li><a href="/our-community"><strong>Community</strong><span>The people you&rsquo;ll work alongside</span></a></li><li><a href="/coworking-space-lahore"><strong>Coworking in Lahore</strong><span>Why coworking beats an office or a caf&eacute;</span></a></li><li><a href="/coworking-dha-lahore" aria-current="page"><strong>Coworking in DHA</strong><span>Our space in DHA Phase 5</span></a></li><li><a href="/faq"><strong>FAQ</strong><span>Every question, answered plainly</span></a></li><li><a href="/careers"><strong>Careers</strong><span>Now hiring: HR Manager</span></a></li><li><a href="/careers"><strong>Careers</strong><span>Join the team</span></a></li></ul></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul>
       <div class="nav-right">
         <a class="cta" href="/contact">Book a Tour</a>
@@ -453,7 +465,7 @@ fbq('init','1023886808844947');fbq('track','PageView');})();</script>
           <details><summary>What internet speed do you offer?<span class="chev" aria-hidden="true"></span></summary><p>Dedicated high-speed fibre, not shared residential broadband. It handles video calls, large uploads and remote collaboration, and backup power keeps you online during load-shedding.</p></details>
           <details><summary>Can I visit before signing up?<span class="chev" aria-hidden="true"></span></summary><p>Yes. Book a free tour or message us on WhatsApp. No pressure, no commitment.</p></details>
       </div>
-      <a class="faq-more" href="/faq">See all questions &rarr;</a>
+      <a class="faq-more" href="/dha-phase-5">What&rsquo;s near us in DHA Phase 5 &rarr;</a> <a class="faq-more" href="/faq">See all questions &rarr;</a>
     </section>
     <section class="box a-cta">
       <div class="a-cta-text">
