@@ -1,0 +1,509 @@
+#!/usr/bin/env python3
+"""Build the Dec 2026 redesign into ../site from the Claude Design canvas.
+
+Source of the look: design/*.dc.html (copied from
+https://claude.ai/code/artifact/3c4b8848-3467-4160-95ba-7ed82e7ad835).
+Source of the words for the blog, FAQ and legal pages: data/*.json (the same
+files the Drive builders use). SEO heads (title, description, canonical,
+schema, GA4 + Meta pixel) are kept from the live page at each URL.
+
+    python3 redesign/build.py            # writes the 16 designed pages + 25 posts
+
+Fact fixes (hours, cabin minimum, amenities we don't have) live in FIXES and
+PAGE_FIXES. Every fix must match, so a changed design fails loudly here
+instead of shipping a wrong claim.
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SITE = HERE.parent / "site"
+DESIGN = HERE / "design"
+DATA = HERE / "data"
+BASE = "https://www.launchboxpk.com"
+ACCENT = "#D8B24C"
+EMAIL = "contact@launchboxpk.com"
+
+# design artboard -> live path ("" = homepage)
+PAGES = {
+    "Main": "", "About": "about", "Careers": "careers", "Blog": "blog",
+    "Contact": "contact", "FAQ": "faq", "Privacy": "privacy", "Terms": "terms",
+    "Gallery": "gallery", "Flexible": "flexible-desk", "Dedicated": "dedicated-desk",
+    "Private": "private-cabins", "MeetingRoom": "meeting-room", "Events": "events",
+    "Custom": "custom-plans",
+}
+
+# Pages that don't exist on the live site yet: head is generated.
+NEW_HEADS = {
+    "gallery": ("Gallery: Inside Launchbox Coworking, DHA Phase 5 Lahore",
+                "Photos of Launchbox coworking in DHA Phase 5, Lahore: open desks, private cabins, the lounge and the people who work here."),
+    "meeting-room": ("Meeting Room in DHA Phase 5, Lahore | Launchbox",
+                     "Book a private meeting room at Launchbox, DHA Phase 5 Lahore, by the hour, half day or full day. Screen, fast internet, backup power, tea and coffee."),
+    "events": ("Event Space in DHA Phase 5, Lahore | Launchbox",
+               "Host a workshop, meetup, launch or training day at Launchbox, DHA Phase 5 Lahore. Fast internet, backup power, tea and coffee for your guests."),
+    "custom-plans": ("Custom Office Plans in DHA Phase 5, Lahore | Launchbox",
+                     "Need a bigger team space, a night shift or a project room for a few months? Tell Launchbox what you need and we'll put a plan and a price on it."),
+}
+
+IMAGES = {f"/_blob/{k}": f"/{v}.webp" for k, v in json.loads((HERE / "images.json").read_text()).items()}
+
+# Empty picture slots in the design, filled with real photos already on the site.
+SLOTS = {
+    "The floor at night, lights on": "/cabin-1-hero-through-glass.webp",
+    "The entrance, from the street": "/dha-hero.webp",
+    "The terrace": "/community-hero.webp",
+    "Phone booth": "/img-home-hero.webp",
+    "Meeting room wide shot": "/about-cta.webp",
+    "Screen and whiteboard": "/contact-hero.webp",
+    "Speaker presenting": "/community-event.webp",
+    "Guests on the terrace": "/community-cake.webp",
+    "The terrace in the evening": "/img-home-faq.webp",
+    "Tea tray on the table": "/img-home-faq.webp",
+    "Cabin door with a name on it": "/cabin-5-corridor.webp",
+    "Cabin set up for a project team": "/cabin-4-6-person-yellow.webp",
+    "Team at work inside": "/cabin-10-yellow-team-lively.webp",
+    "Desk close-up": "/img-home-why.webp",
+    "Desk details: lamp, notebook, mug": "/lahore-shift.webp",
+    "Locker": "/desk-room.webp",
+}
+SLOT_ALT = {  # the slot labels describe what the designer wanted; say what the photo shows
+    "The floor at night, lights on": "A private cabin seen through the glass",
+    "The entrance, from the street": "The Launchbox sign on the building",
+    "The terrace": "The lounge with long tables",
+    "Guests on the terrace": "Members gathered round a cake in the lounge",
+    "The terrace in the evening": "Members talking over tea in the lounge",
+    "Tea tray on the table": "Members talking over tea in the lounge",
+    "Locker": "A desk room with storage",
+}
+MAP = ('<iframe title="Launchbox on the map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" '
+       'src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1sLaunchbox+Coworking+DHA+Phase+5+Lahore!6i16" '
+       'style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe>')
+
+HOURS_SHORT = "Mon&ndash;Sat, 9 AM to 9 PM"
+LOGO = '<img src="/logo-mark.svg" alt="" width="30" height="30" style="display: block; border-radius: 7px">'
+
+# (old, new) on every page. Count is not checked: not every page has every line.
+FIXES = [
+    ("Open to members 24 hours, every day", "Open Mon&ndash;Sat, 9 AM to 9 PM &middot; private cabins 24/7"),
+    ("Members: 24 hours, every day<br>Visits: [YOUR VISITING HOURS]",
+     "Mon&ndash;Sat: 9 AM to 9 PM<br>Sunday: closed<br>Private cabins: 24/7"),
+    ("24-hour member access", "Open Mon&ndash;Sat, 9 AM to 9 PM"),
+    ("Lounge, terrace and phone booth", "Lounge, kitchen and phone booths"),
+    ("Free parking", "Parking nearby"),
+    ("A lockable room for teams of five or more.", "A lockable room for teams of four or more."),
+    ("The lounge and terrace, for your event.", "The lounge, for your event."),
+    ("for teams of five or more", "for teams of four or more"),
+    ("Five people minimum.", "Four people minimum."),
+    ("[YOUR EMAIL]", EMAIL),
+    ("[YOUR VISITING HOURS]", HOURS_SHORT),
+    # amenities we can't show: the space has no terrace or foosball table
+    (">Terrace<", ">Kitchen<"),
+    (">Foosball<", ">Meeting rooms<"),
+]
+
+# (old, new) for one page; each must match at least once.
+PAGE_FIXES = {
+    "Main": [
+        (">Open all night<", ">Private cabins<"),
+        ("The door opens at <span", "Cabin teams get in at <span"),
+        ("Members get in around the clock,", "Private cabin teams get in around the clock,"),
+        (">24-hour access<", ">24/7 for cabins<"),
+        ("Two floors in DHA. A desk", "One building in DHA Phase 5. A desk"),
+        ("Yes. Members have access 24 hours a day.",
+         "Private cabin teams can, 24/7. The open floor is open Monday to Saturday, 9 AM to 9 PM."),
+    ],
+    "About": [
+        ("We opened Launchbox in [YEAR OPENED] to give", "We opened Launchbox in DHA Phase 5 to give"),
+        ("We run two floors in DHA: open desks with room between them, private cabins for teams, a lounge and a terrace.",
+         "We run one building in DHA Phase 5: open desks with room between them, private glass cabins for teams, meeting rooms and a lounge."),
+        (">2</div><div style=\"color: #D5E2D6\">floors in DHA Lahore<",
+         ">4.9</div><div style=\"color: #D5E2D6\">stars on Google, from 35 reviews<"),
+        (">24</div><div style=\"color: #D5E2D6\">hours of member access, every day<",
+         ">24/7</div><div style=\"color: #D5E2D6\">access for private cabin teams<"),
+    ],
+    "Gallery": [
+        ("Two floors, a lounge, a cafe and the people who work here.",
+         "Open desks, glass cabins, the lounge and the people who work here."),
+    ],
+    "Dedicated": [
+        (">Night-shift workers<", ">Heavy setups<"),
+        ("Your clients are abroad. Your desk is ready at whatever hour they wake up.",
+         "Two screens, a dock and a keyboard you like. Set it up once and leave it."),
+    ],
+    "Private": [
+        ("Teams of five or more", "Teams of four or more"),
+        ("Cabin sizes: [CABIN SIZES AVAILABLE]", "Cabins for teams of 4 to 6"),
+    ],
+    "Custom": [
+        ("Team size, from five people up", "Team size, from four people up"),
+    ],
+    "Events": [
+        ("in the lounge and out on the terrace.", "in the lounge."),
+        ("Lounge and terrace", "The lounge"),
+        ("Good events need good rooms. A terrace helps.", "Good events need good rooms, and power that stays on."),
+        ("The lounge and the terrace", "The lounge"),
+        ("Room for up to [CAPACITY] guests", "Room for your guests: tell us how many"),
+        ("[PRICE]", "On request"),
+    ],
+    "MeetingRoom": [
+        ("[PRICE]", "On request"),
+        ("Seats for [NUMBER] people", "A table for the whole team"),
+    ],
+}
+
+ROLES = [  # live /careers
+    ("Sales Executive", "Full-time &middot; On-site &middot; DHA Phase 5, Lahore", "/careers/sales"),
+    ("HR Manager: Culture &amp; Hiring", "Full-time &middot; On-site &middot; DHA Phase 5, Lahore", "/careers/hr-manager"),
+    ("Content Creators", "Freelance &middot; DHA Phase 5, Lahore", "/careers/content-creator"),
+]
+
+EXTRA_CSS = """
+html{-webkit-text-size-adjust:100%}
+.prose{max-width:700px;margin:0 auto;font-size:19px;color:#2A342E;line-height:1.6}
+.prose>*{margin:0 0 22px}
+.prose h2{font-family:'Instrument Serif','Iowan Old Style',Georgia,serif;font-weight:400;letter-spacing:-0.02em;line-height:1.08;font-size:32px;padding-top:16px;color:#14201A;scroll-margin-top:24px}
+.prose h3{font-size:21px;font-weight:600;color:#14201A}
+.prose ul,.prose ol{padding-left:1.2em}.prose li{margin-bottom:8px}
+.prose a{color:#2A6B4A;text-underline-offset:3px}
+.prose blockquote{border-left:2px solid #D8B24C;padding-left:20px;font-style:italic;color:#55615A}
+.prose img{max-width:100%;height:auto;border-radius:3px}
+.prose table{border-collapse:collapse;width:100%;font-size:16px;display:block;overflow-x:auto}
+.prose th,.prose td{border-bottom:1px solid #DDD7C8;padding:10px 12px;text-align:left}
+.lb-note{margin:0;font-size:15px;color:#55615A}.lb-note a{color:#2A6B4A}
+.lb-sent[hidden]{display:none!important}
+"""
+
+ENQUIRY_JS = """<script>
+document.querySelectorAll('form.lb-enquiry').forEach(function (form) {
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button[type=submit]'), note = form.querySelector('.lb-note');
+    var f = new FormData(form), name = f.get('name') || '', phone = f.get('phone') || '';
+    var plan = f.get('plan') || form.dataset.plan || 'Not sure yet';
+    var extra = [];
+    form.querySelectorAll('input,select,textarea').forEach(function (el) {
+      if (['name', 'phone', 'email', 'plan', 'message', 'website'].indexOf(el.name) < 0 && el.value) {
+        var l = form.querySelector('label[for="' + el.id + '"]'); extra.push((l ? l.textContent : el.name) + ': ' + el.value);
+      }
+    });
+    var message = extra.concat(f.get('message') ? [f.get('message')] : []).join('\\n');
+    var wa = 'https://wa.me/923070555515?text=' + encodeURIComponent('Hi Launchbox, I would like to book a tour.\\n\\nName: ' + name + '\\nPhone: ' + phone + '\\nInterested in: ' + plan + (message ? '\\n' + message : ''));
+    var label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending\\u2026'; note.hidden = true;
+    try {
+      var r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, phone: phone, email: f.get('email') || '', plan: plan, message: message, website: f.get('website') || '', page: location.pathname }) });
+      var d = await r.json();
+      if (!r.ok || !d.ok) throw new Error(d.error || r.status);
+      if (typeof window.lbTrack === 'function') window.lbTrack('book_visit_click', { link_url: 'enquiry_form', link_text: 'Enquiry form', page_path: location.pathname });
+      form.reset(); form.hidden = true;
+      var sent = form.parentNode.parentNode.querySelector('.lb-sent'); if (sent) sent.hidden = false;
+    } catch (err) {
+      btn.disabled = false; btn.textContent = label;
+      if (typeof window.lbTrack === 'function') window.lbTrack('whatsapp_click', { link_url: 'enquiry_form_fallback', link_text: 'Enquiry form', page_path: location.pathname });
+      window.open(wa, '_blank', 'noopener');
+      note.innerHTML = 'That didn\\u2019t go through, so we opened WhatsApp with your details. <a href="' + wa + '" target="_blank" rel="noopener">Open WhatsApp</a>.';
+      note.hidden = false;
+    }
+  });
+});
+</script>"""
+
+HONEYPOT = ('<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" '
+            'style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">')
+
+
+def url_of(path):
+    return f"/{path}" if path else "/"
+
+
+def link_map():
+    m = {f"{k}.dc.html": url_of(v) for k, v in PAGES.items()}
+    m["BlogPost.dc.html"] = "/blog"
+    return m
+
+
+def read_design(name):
+    s = (DESIGN / f"{name}.dc.html").read_text()
+    helmet = re.search(r"<helmet>(.*?)</helmet>", s, re.S).group(1)
+    fonts = re.search(r'<link href="https://fonts.googleapis.com[^>]*>', helmet).group(0)
+    css = re.search(r"<style>(.*?)</style>", helmet, re.S).group(1)
+    body = s[s.find("</helmet>") + len("</helmet>"):s.find("</x-dc>")].strip()
+    return fonts, css, body
+
+
+def must_replace(s, old, new, where):
+    if old not in s:
+        raise SystemExit(f"[{where}] design text not found: {old[:80]!r}")
+    return s.replace(old, new)
+
+
+def fill_slot(m):
+    style, label = m.group(1), m.group(2).strip()
+    if label == "Map of the location":
+        return f'<div style="{style}; position: relative; overflow: hidden">{MAP}</div>'
+    if label == "Team photo":  # About's team section is dropped (no names on record)
+        return m.group(0)
+    src = SLOTS.get(label)
+    if not src:
+        raise SystemExit(f"no photo for picture slot {label!r}")
+    alt = html.escape(SLOT_ALT.get(label, label))
+    return (f'<div class="ph" style="{style}; position: relative; overflow: hidden">'
+            f'<img src="{src}" alt="{alt}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></div>')
+
+
+def common(name, body):
+    body = body.replace("{{accent}}", ACCENT)
+    for old, new in IMAGES.items():
+        body = body.replace(old, new)
+    body = re.sub(r'<div data-picture-slot(?:="contain")? style="([^"]*)">([^<]*)</div>', fill_slot, body)
+    for old, new in link_map().items():
+        body = body.replace(f'href="{old}"', f'href="{new}"')
+    body = body.replace('href="#top"', 'href="/"')
+    # nav Spaces / Pricing point at the homepage sections from every page
+    body = re.sub(r'href="/"( style="text-decoration: none; padding: 12px 0[^"]*">Spaces<)', r'href="/#spaces"\1', body)
+    body = re.sub(r'href="/"( style="text-decoration: none; padding: 12px 0[^"]*">Pricing<)', r'href="/#pricing"\1', body)
+    body = body.replace('href="#visit" style="background: #0C2118; color: #FFFFFF; min-height: 44px',
+                        'href="/contact" style="background: #0C2118; color: #FFFFFF; min-height: 44px')
+    # logo: the live lime squircle instead of the design's gold square
+    body = re.sub(r'<span aria-hidden="true" style="width: 10px; height: 10px; background: var\(--a, #D8B24C\); display: block"></span>',
+                  LOGO, body, count=1)
+    for old, new in FIXES:
+        body = body.replace(old, new)
+    for old, new in PAGE_FIXES.get(name, []):
+        body = must_replace(body, old, new, name)
+    # footer: email, plus the area pages so they keep their internal links
+    body = must_replace(body, '>Instagram @launchboxpk</a></div>',
+                        f'>Instagram @launchboxpk</a><a href="mailto:{EMAIL}" style="padding: 9px 0; color: #FFFFFF">{EMAIL}</a></div>', name)
+    areas = ('<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Areas</div>'
+             '<a href="/coworking-space-lahore" style="padding: 9px 0; color: #FFFFFF">Coworking in Lahore</a>'
+             '<a href="/coworking-dha-lahore" style="padding: 9px 0; color: #FFFFFF">Coworking in DHA</a>'
+             '<a href="/dha-phase-5" style="padding: 9px 0; color: #FFFFFF">DHA Phase 5</a>'
+             '<a href="/pricing" style="padding: 9px 0; color: #FFFFFF">All prices</a></div>\n</div>\n'
+             '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top')
+    body = must_replace(body, '</div>\n<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top', areas, name)
+    # 7 footer columns instead of 6: let them sit on one row at desktop width
+    body = must_replace(body, 'grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px 32px; font-size: 16px',
+                        'grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 32px 28px; font-size: 16px', name)
+    return body
+
+
+def forms(name, body, plan):
+    """sc-if sent/not-sent pair -> a real form posting to /api/enquiry."""
+    body = re.sub(r'<sc-if value="\{\{ notSent \}\}"[^>]*>', '<div class="lb-form">', body)
+    body = re.sub(r'<sc-if value="\{\{ sent \}\}"[^>]*>', '<div class="lb-sent" hidden>', body)
+    body = body.replace("</sc-if>", "</div>")
+    body = must_replace(body, '<form onSubmit="{{ send }}" style="',
+                        f'<form class="lb-enquiry" data-plan="{plan}" style="position: relative; ', name)
+    body = must_replace(body, "</form>", f'{HONEYPOT}<p class="lb-note" role="status" hidden></p></form>', name)
+    return body
+
+
+def section_around(s, needle):
+    i = s.index(needle)
+    a = s.rindex("<section", 0, i)
+    b = s.index("</section>", i) + len("</section>")
+    return a, b
+
+
+# ---------- page bodies that come from data ----------
+
+def blog_posts():
+    posts = json.loads((DATA / "blog-data.json").read_text())
+    return sorted(posts, key=lambda p: p["date"], reverse=True)
+
+
+def card_from(template, post):
+    img = "/" + post["img"].rsplit(".", 1)[0] + ".webp"
+    t = re.sub(r'<img src="[^"]*" alt="[^"]*"', f'<img src="{img}" alt="" loading="lazy"', template, count=1)
+    t = re.sub(r'(<div class="m"[^>]*>)[^<]*(</div>)', lambda m: m.group(1) + html.escape(post["category"]) + m.group(2), t, count=1)
+    t = re.sub(r'(<a href=")/blog("[^>]*>)[^<]*(</a>)',
+               lambda m: f'{m.group(1)}/blog/{post["slug"]}{m.group(2)}{html.escape(post["title"])}{m.group(3)}', t, count=1)
+    t = re.sub(r'(<p[^>]*>)[^<]*(</p>)', lambda m: m.group(1) + html.escape(post["excerpt"]) + m.group(2), t, count=1)
+    return t
+
+
+def build_blog(body):
+    posts = blog_posts()
+    feat = next((p for p in posts if p.get("featured")), posts[0])
+    rest = [p for p in posts if p is not feat]
+    a, b = section_around(body, "Flexible desk or dedicated desk: which one")
+    sec = body[a:b]
+    sec = re.sub(r'<img src="[^"]*" alt="[^"]*"', f'<img src="/{feat["img"].rsplit(".", 1)[0]}.webp" alt=""', sec, count=1)
+    sec = re.sub(r'(<div class="m"[^>]*>)[^<]*(</div>)', lambda m: m.group(1) + html.escape(feat["category"]) + m.group(2), sec, count=1)
+    sec = sec.replace("Flexible desk or dedicated desk: which one do you need?", html.escape(feat["title"]))
+    sec = sec.replace("It comes down to how often you come in and how much you carry. Here is the maths, in rupees.", html.escape(feat["excerpt"]))
+    sec = sec.replace('href="/blog"', f'href="/blog/{feat["slug"]}"')
+    body = body[:a] + sec + body[b:]
+    first = body.index("<article")
+    a = body.rindex("<section", 0, first)
+    b = body.index("</section>", first)
+    tmpl = body[first:body.index("</article>", first) + len("</article>")]
+    grid_open = body[a:first]
+    cards = "\n".join(card_from(tmpl, p) for p in rest)
+    return body[:a] + grid_open + cards + "\n" + body[b:]
+
+
+def build_post(body, post, prose):
+    a, b = section_around(body, "All posts</a>")
+    sec = body[a:b]
+    sec = re.sub(r'(<div class="m"[^>]*>)[^<]*(</div>)', lambda m: m.group(1) + html.escape(post["category"]) + m.group(2), sec, count=1)
+    sec = sec.replace("Flexible desk or dedicated desk: which one do you need?", html.escape(post["title"]))
+    sec = sec.replace("It comes down to how often you come in and how much you carry. Here is the maths, in rupees.", html.escape(post["excerpt"]))
+    when = f'{_date(post["date"])} &middot; {post.get("mins") or 5} min read'
+    sec = sec.replace("</section>", f'<p style="margin: 0; font-size: 15px; color: #55615A">{when}</p>\n</section>')
+    body = body[:a] + sec + body[b:]
+    body = re.sub(r'(aspect-ratio: 16 / 7[^>]*><img src=")[^"]*" alt="[^"]*"',
+                  lambda m: f'{m.group(1)}/{post["img"].rsplit(".", 1)[0]}.webp" alt=""', body, count=1)
+    a, b = section_around(body, "Most people who walk into Launchbox")
+    sec = '<section style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px))">\n<div class="prose">\n' + prose + "\n</div>\n</section>"
+    return body[:a] + sec + body[b:]
+
+
+def _date(iso):
+    import datetime
+    d = datetime.date.fromisoformat(iso[:10])
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
+def build_faq(body):
+    groups = json.loads((DATA / "faq-data.json").read_text())
+    out = []
+    for gi, g in enumerate(groups):
+        items = []
+        for qi, q in enumerate(g["items"]):
+            opened = " open" if gi == 0 and qi == 0 else ""
+            items.append(f'<details style="border-bottom: 1px solid #DDD7C8"{opened}>\n<summary>{html.escape(q["title"])}</summary>\n'
+                         f'<p style="margin: 0 0 24px; color: #55615A; max-width: 620px">{q["description"]}</p>\n</details>')
+        out.append('<div style="display: flex; flex-wrap: wrap; gap: 20px 64px">\n'
+                   f'<h2 class="d" style="font-size: 32px; flex: 1 1 260px">{html.escape(g["title"])}</h2>\n'
+                   '<div style="flex: 2 1 480px; border-top: 1px solid #0C2118">\n' + "\n".join(items) + "\n</div>\n</div>")
+    a, b = section_around(body, ">Plans and pricing</h2>")
+    sec = ('<section style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 64px">\n'
+           + "\n".join(out) + "\n</section>")
+    return body[:a] + sec + body[b:]
+
+
+def build_legal(body, key):
+    text = json.loads((DATA / "legal-bodies.json").read_text())[key]
+    updated = re.search(r"<p><em>Last updated</em>:\s*([^<]+)</p>", text)
+    text = re.sub(r"<p><em>Last updated</em>:[^<]*</p>\s*", "", text, count=1)
+    toc = []
+
+    def anchor(m):
+        n = len(toc) + 1
+        toc.append(re.sub(r"^\d+\.\s*", "", m.group(1)))
+        return f'<h2 id="s{n}">{m.group(1)}</h2>'
+    text = re.sub(r"<h2>(.*?)</h2>", anchor, text)
+    body = must_replace(body, "Last updated: [DATE]", f"Last updated: {updated.group(1).strip() if updated else ''}", key)
+    nav = "\n".join(f'<a href="#s{i}" style="text-decoration: none; padding: 10px 0">{i}. {t}</a>' for i, t in enumerate(toc, 1))
+    body = re.sub(r'(<nav aria-label="On this page"[^>]*>).*?(</nav>)', lambda m: m.group(1) + "\n" + nav + "\n" + m.group(2), body, count=1, flags=re.S)
+    i = body.index('<nav aria-label="On this page"')
+    j = body.index("</nav>", i) + len("</nav>")
+    k = body.index("<div", j)
+    end = body.index("</section>", k)
+    col = body[k:body.index(">", k) + 1]
+    return body[:k] + col + '\n<div class="prose" style="margin: 0">\n' + text + "\n</div>\n</div>\n" + body[end:]
+
+
+def build_careers(body):
+    a = body.index('>Open roles</h2>')
+    first = body.index("[ROLE TITLE]", a)
+    row_a = body.rindex('<div style="', 0, body.rindex("<div", 0, body.rindex("<h3", 0, first)))
+    last = body.rindex("Apply on WhatsApp</a>")
+    row_b = body.index("</div>", last) + len("</div>")
+    tmpl = body[row_a:body.index("</div>", body.index("Apply on WhatsApp</a>", a)) + len("</div>")]
+    rows = []
+    for title, kind, href in ROLES:
+        r = tmpl.replace("[ROLE TITLE]", title).replace("[Full-time or part-time] &middot; DHA, Lahore", kind)
+        r = r.replace('href="https://wa.me/923070555515"', f'href="{href}"').replace("Apply on WhatsApp", "See the role")
+        rows.append(r)
+    return body[:row_a] + "\n".join(rows) + body[row_b:]
+
+
+def drop_team(body):
+    a, b = section_around(body, "The people you'll meet")
+    return body[:a] + body[b:]
+
+
+# ---------- heads ----------
+
+def live_head(path):
+    f = SITE / path / "index.html" if path else SITE / "index.html"
+    s = f.read_text()
+    h = s[s.index("<head>") + 6:s.index("</head>")]
+    h = re.sub(r"<style>.*?</style>", "", h, flags=re.S)
+    h = re.sub(r'<link[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>\s*', "", h)
+    tail = s[s.index("<body"):]
+    analytics = re.search(r"<script>\s*\(function \(\) \{\s*if \(window\.__lbAnalyticsBound\).*?</script>", tail, re.S)
+    return h.strip(), analytics.group(0) if analytics else None
+
+
+def new_head(path, title, desc):
+    h, _ = live_head("about")
+    h = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', "", h, flags=re.S)
+    h = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", h)
+    h = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m.group(1) + html.escape(desc), h)
+    h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(title), h)
+    h = h.replace(f"{BASE}/about", f"{BASE}/{path}")
+    return h
+
+
+def page(head, fonts, css, body, scripts):
+    head = re.sub(r'<meta name="viewport"[^>]*>\s*', "", head)
+    return ("<!doctype html>\n<html lang=\"en\">\n<head>\n" + head + "\n"
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+            + fonts + "\n<style>" + css.strip() + EXTRA_CSS + "</style>\n</head>\n<body>\n"
+            + body + "\n" + "\n".join(x for x in scripts if x) + "\n</body>\n</html>\n")
+
+
+def write(path, text):
+    out = SITE / path / "index.html" if path else SITE / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text)
+    left = sorted(set(re.findall(r"\[[A-Z][A-Z ,/-]{2,}\]", text)))
+    print(f"  /{path:<22} {len(text):>7,} bytes" + (f"  PLACEHOLDERS LEFT: {left}" if left else ""))
+
+
+def main():
+    _, home_analytics = live_head("")
+    print("Building redesign into", SITE)
+    for name, path in PAGES.items():
+        fonts, css, body = read_design(name)
+        body = common(name, body)
+        scripts = []
+        if name == "Contact":
+            body = forms(name, body, "Not sure yet")
+            scripts.append(ENQUIRY_JS)
+        elif name == "Custom":
+            body = forms(name, body, "Custom plan")
+            scripts.append(ENQUIRY_JS)
+        elif name == "Blog":
+            body = build_blog(body)
+        elif name == "FAQ":
+            body = build_faq(body)
+        elif name in ("Privacy", "Terms"):
+            body = build_legal(body, path)
+        elif name == "Careers":
+            body = build_careers(body)
+        elif name == "About":
+            body = drop_team(body)
+        if path in NEW_HEADS:
+            head, analytics = new_head(path, *NEW_HEADS[path]), home_analytics
+        else:
+            head, analytics = live_head(path)
+        write(path, page(head, fonts, css, body, [analytics or home_analytics] + scripts))
+
+    fonts, css, tmpl = read_design("BlogPost")
+    tmpl = common("BlogPost", tmpl)
+    bodies = json.loads((DATA / "blog-bodies.json").read_text())
+    for post in blog_posts():
+        head, analytics = live_head(f"blog/{post['slug']}")
+        body = build_post(tmpl, post, bodies[post["slug"]])
+        write(f"blog/{post['slug']}", page(head, fonts, css, body, [analytics or home_analytics]))
+
+
+if __name__ == "__main__":
+    main()

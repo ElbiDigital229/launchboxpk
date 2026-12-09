@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flexible desk at Launchbox</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0C2118}a:hover{color:#2A6B4A}
+.d{font-family:'Instrument Serif','Iowan Old Style',Georgia,serif;font-weight:400;letter-spacing:-0.02em;line-height:1.02;margin:0;text-wrap:balance}
+.s{font-style:italic;color:#2A6B4A}
+.m{font-size:11px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:2px;font-weight:600;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;box-sizing:border-box;transition:transform .25s,filter .25s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.card:hover{transform:translateY(-3px);box-shadow:0 30px 60px -30px rgba(12,33,24,.45)}
+.ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.ph:hover img{transform:scale(1.035)}
+.mq{display:flex;width:max-content;animation:mq 60s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-size:20px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:#2A6B4A;font-weight:400}
+details[open] summary::after{content:"\2212"}
+:focus-visible{outline:2px solid #2A6B4A;outline-offset:3px}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.gal{columns:3 300px;column-gap:16px}.gal>div{break-inside:avoid;margin-bottom:16px;border-radius:3px;overflow:hidden}.gal img{display:block;width:100%;height:auto}
+.fl input{position:absolute;opacity:0;pointer-events:none}.fl label{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid #0C2118;border-radius:2px;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer}
+.fl input:checked+label,.fl:not(:has(input:checked)) label[for=f-all]{background:#0C2118;color:#FFFFFF}
+.fl input:focus-visible+label{outline:2px solid #2A6B4A;outline-offset:3px}
+.gw:has(#f-space:checked) .pp,.gw:has(#f-people:checked) .sp{display:none}
+@media (max-width:1000px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.nv{flex-wrap:nowrap!important;overflow-x:auto;width:100%;gap:24px!important;white-space:nowrap;scrollbar-width:none}.g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.btn{width:100%;justify-content:center}.nv .btn{width:auto}}
+@media (prefers-reduced-motion:reduce){.mq{animation:none}.card,.btn,.ph img{transition:none}}
+</style>
+</helmet>
+<div style="--a: {{accent}}; background: #FFFFFF; color: #14201A; font-family: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.55; overflow: hidden">
+
+<div style="background: #0C2118; color: #D5E2D6; font-size: 13px; letter-spacing: 0.04em; padding: 0 max(20px, calc(50% - 620px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px">
+<span style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 0"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: var(--a, #D8B24C); display: block"></span>Open to members 24 hours, every day</span>
+<a href="https://wa.me/923070555515" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">WhatsApp +92 307 0555515</a>
+</div>
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 18px max(20px, calc(50% - 620px)); border-bottom: 1px solid #E5E0D4; background: #FFFFFF">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0C2118; padding: 10px 0">
+<span aria-hidden="true" style="width: 10px; height: 10px; background: var(--a, #D8B24C); display: block"></span>
+<span style="font-size: 15px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase">Launchbox</span>
+</a>
+<nav class="nv" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; font-size: 15px; font-weight: 500">
+<a href="Main.dc.html" style="text-decoration: none; padding: 12px 0; box-shadow: inset 0 -1px 0 #0C2118">Spaces</a>
+<a href="Main.dc.html" style="text-decoration: none; padding: 12px 0">Pricing</a>
+<a href="About.dc.html" style="text-decoration: none; padding: 12px 0">About</a>
+<a href="Gallery.dc.html" style="text-decoration: none; padding: 12px 0">Gallery</a>
+<a href="Blog.dc.html" style="text-decoration: none; padding: 12px 0">Blog</a>
+<a href="Contact.dc.html" style="text-decoration: none; padding: 12px 0">Contact</a>
+<a class="btn" href="Contact.dc.html" style="background: #0C2118; color: #FFFFFF; min-height: 44px; padding: 0 22px; font-size: 12px">Book a visit</a>
+</nav>
+</header>
+
+<section style="background: #0C2118; color: #FFFFFF; padding: clamp(48px, 6vw, 96px) max(20px, calc(50% - 620px)) 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 48px 88px">
+<div style="flex: 1.1 1 440px; display: flex; flex-direction: column; gap: 28px; padding-bottom: clamp(56px, 7vw, 112px)">
+<div class="m" style="color: #9DC7A6; display: flex; align-items: center; gap: 12px"><a href="Main.dc.html" style="color: #9DC7A6; text-decoration: none; padding: 14px 0">Spaces</a><span aria-hidden="true">/</span><span style="color: #FFFFFF">Flexible desk</span></div>
+<h1 class="d" style="font-size: clamp(48px, 6.4vw, 98px)">Any desk, any day, all <span class="s" style="color: var(--a, #D8B24C)">month.</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #D5E2D6; max-width: 520px">Walk in, pick a seat, start working. A flexible desk gives you the whole open floor without tying you to one spot.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0 48px; border-top: 1px solid #2C4A3B; border-bottom: 1px solid #2C4A3B">
+<div style="flex: 1 1 200px; padding: 22px 0; display: flex; flex-direction: column; gap: 8px"><div class="m" style="color: #9DC7A6">Price</div><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px"><span class="d" style="font-size: 44px; color: var(--a, #D8B24C)">15,000</span><span style="font-size: 15px; color: #B9CBBD">PKR per month</span></div></div>
+<div style="flex: 1 1 200px; padding: 22px 0; display: flex; flex-direction: column; gap: 8px"><div class="m" style="color: #9DC7A6">Sit</div><div class="d" style="font-size: 30px; line-height: 1.5">Anywhere on the floor</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="https://wa.me/923070555515" style="background: var(--a, #D8B24C); color: #0C2118">Get a flexible desk <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn" href="Contact.dc.html" style="border: 1px solid #FFFFFF; color: #FFFFFF">Book a visit</a>
+</div>
+</div>
+<div style="flex: 1 1 400px; position: relative; z-index: 1; margin-bottom: clamp(-88px, -6vw, -48px)">
+<span aria-hidden="true" style="position: absolute; inset: -14px 14px 14px -14px; border: 1px solid var(--a, #D8B24C); border-radius: 3px; display: block"></span>
+<div class="ph" style="position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 3px; background: #E4DFD2; color: #3E5A49; position: relative; overflow: hidden"><img src="/_blob/1f23b53e919fbebf8b7c71750b595b1e" alt="A member smiling at her laptop" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 55%; display: block"></div>
+</div>
+</section>
+<section style="background: #F5F2EA; padding: clamp(112px, 12vw, 184px) max(20px, calc(50% - 620px)) clamp(64px, 8.5vw, 136px); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="color: #2A6B4A; display: flex; align-items: center; gap: 14px"><span>01</span><span aria-hidden="true" style="width: 36px; height: 1px; background: #2A6B4A; display: block"></span><span>The idea</span></div>
+<p class="d" style="font-size: clamp(34px, 4.4vw, 66px); max-width: 1000px">Sit by the window on Monday. Sit by the coffee on Friday.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px">
+<div class="ph" style="flex: 2 1 480px; aspect-ratio: 16 / 10; border-radius: 3px; background: #E4DFD2; color: #3E5A49; position: relative; overflow: hidden"><img src="/_blob/19831964bb7070866ed51629eadf8899" alt="A member working on a laptop in the lounge" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; display: block"></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 16px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; border-radius: 3px; background: #E4DFD2; display: flex; align-items: center; justify-content: center; color: #3E5A49; font-size: 14px">Desk close-up</div>
+<div class="ph" style="width: 100%; aspect-ratio: 16 / 10; border-radius: 3px; background: #E4DFD2; color: #3E5A49; position: relative; overflow: hidden"><img src="/_blob/509eace8d626a4e007a928cfe6bcbf70" alt="A member focused on his laptop" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block"></div>
+</div>
+</div>
+</section>
+<section style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 88px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="color: #2A6B4A; display: flex; align-items: center; gap: 14px"><span>02</span><span aria-hidden="true" style="width: 36px; height: 1px; background: #2A6B4A; display: block"></span><span>Included</span></div>
+<h2 class="d" style="font-size: clamp(40px, 5vw, 76px)">What you get</h2>
+</div>
+<div style="flex: 1.6 1 480px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 48px; font-size: 18px; border-bottom: 1px solid #DDD7C8">
+<div style="border-top: 1px solid #DDD7C8; padding: 22px 0; display: flex; align-items: flex-start; gap: 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 5px"><path d="M4 12l5 5L20 6"/></svg><span>Any open desk on the coworking floor</span></div>
+<div style="border-top: 1px solid #DDD7C8; padding: 22px 0; display: flex; align-items: flex-start; gap: 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 5px"><path d="M4 12l5 5L20 6"/></svg><span>Come as often as you like</span></div>
+<div style="border-top: 1px solid #DDD7C8; padding: 22px 0; display: flex; align-items: flex-start; gap: 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 5px"><path d="M4 12l5 5L20 6"/></svg><span>24-hour member access</span></div>
+<div style="border-top: 1px solid #DDD7C8; padding: 22px 0; display: flex; align-items: flex-start; gap: 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 5px"><path d="M4 12l5 5L20 6"/></svg><span>Fast Wi-Fi, AC and backup power</span></div>
+<div style="border-top: 1px solid #DDD7C8; padding: 22px 0; display: flex; align-items: flex-start; gap: 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 5px"><path d="M4 12l5 5L20 6"/></svg><span>Free tea, coffee and water</span></div>
+<div style="border-top: 1px solid #DDD7C8; padding: 22px 0; display: flex; align-items: flex-start; gap: 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 5px"><path d="M4 12l5 5L20 6"/></svg><span>Lounge, terrace and phone booth</span></div>
+<div style="border-top: 1px solid #DDD7C8; padding: 22px 0; display: flex; align-items: flex-start; gap: 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 5px"><path d="M4 12l5 5L20 6"/></svg><span>Free parking</span></div>
+<div style="border-top: 1px solid #DDD7C8; padding: 22px 0; display: flex; align-items: flex-start; gap: 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 5px"><path d="M4 12l5 5L20 6"/></svg><span>Printing and scanning</span></div>
+</div>
+</section>
+<section style="padding: 0">
+<div class="ph" style="width: 100%; height: clamp(300px, 44vw, 640px); background: #E4DFD2; color: #3E5A49; position: relative; overflow: hidden"><img src="/_blob/06c58d94ab93d0fc5d78108a3f419c96" alt="Three members looking at a laptop together" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; display: block"></div>
+</section>
+<section style="background: #F5F2EA; padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="color: #2A6B4A; display: flex; align-items: center; gap: 14px"><span>03</span><span aria-hidden="true" style="width: 36px; height: 1px; background: #2A6B4A; display: block"></span><span>Who it suits</span></div>
+<h2 class="d" style="font-size: clamp(40px, 5vw, 76px)">Good for</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 48px">
+<div style="border-top: 1px solid #0C2118; padding-top: 28px; display: flex; flex-direction: column; gap: 16px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 20h20"/></svg>
+<h3 class="d" style="font-size: 30px">Freelancers</h3>
+<p style="margin: 0; color: #55615A">You work from a laptop and want a proper place to open it.</p>
+</div>
+<div style="border-top: 1px solid #0C2118; padding-top: 28px; display: flex; flex-direction: column; gap: 16px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+<h3 class="d" style="font-size: 30px">Part-week remote workers</h3>
+<p style="margin: 0; color: #55615A">Home some days, here on the others. One plan, and you come when it suits.</p>
+</div>
+<div style="border-top: 1px solid #0C2118; padding-top: 28px; display: flex; flex-direction: column; gap: 16px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>
+<h3 class="d" style="font-size: 30px">People who travel light</h3>
+<p style="margin: 0; color: #55615A">Everything you need fits in a backpack and goes home with you.</p>
+</div>
+</div>
+</section>
+<section style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="color: #2A6B4A; display: flex; align-items: center; gap: 14px"><span>04</span><span aria-hidden="true" style="width: 36px; height: 1px; background: #2A6B4A; display: block"></span><span>Other spaces</span></div>
+<h2 class="d" style="font-size: clamp(40px, 5vw, 76px)">Other ways to <span class="s">work here.</span></h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<a class="card ph" href="Dedicated.dc.html" style="flex: 1 1 280px; height: clamp(340px, 33vw, 460px); position: relative; overflow: hidden; border-radius: 3px; display: flex; align-items: flex-end; color: #FFFFFF; text-decoration: none; background: #0C2118">
+<img src="/_blob/623854b0a687d41e63457794b92260d1" alt="A member at his desk, working at a monitor" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 62%; display: block">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,24,17,.92) 0%, rgba(8,24,17,.4) 42%, rgba(8,24,17,0) 68%); display: block"></span>
+<span style="position: relative; width: 100%; box-sizing: border-box; padding: 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<span style="display: flex; flex-direction: column; gap: 8px"><span class="d" style="font-size: 36px">Dedicated desk</span><span style="font-size: 16px; color: #E4ECE4">One desk that is yours alone.</span></span>
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--a, #D8B24C); color: var(--a, #D8B24C); display: inline-flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</span>
+</a>
+<a class="card ph" href="Private.dc.html" style="flex: 1 1 280px; height: clamp(340px, 33vw, 460px); position: relative; overflow: hidden; border-radius: 3px; display: flex; align-items: flex-end; color: #FFFFFF; text-decoration: none; background: #0C2118">
+<img src="/_blob/f8ae29fc5706fc3a95d0a5b3a95b5afe" alt="A private room with long desks along both walls" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; display: block">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,24,17,.92) 0%, rgba(8,24,17,.4) 42%, rgba(8,24,17,0) 68%); display: block"></span>
+<span style="position: relative; width: 100%; box-sizing: border-box; padding: 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<span style="display: flex; flex-direction: column; gap: 8px"><span class="d" style="font-size: 36px">Private cabin</span><span style="font-size: 16px; color: #E4ECE4">A lockable room for teams of five or more.</span></span>
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--a, #D8B24C); color: var(--a, #D8B24C); display: inline-flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</span>
+</a>
+<a class="card ph" href="MeetingRoom.dc.html" style="flex: 1 1 280px; height: clamp(340px, 33vw, 460px); position: relative; overflow: hidden; border-radius: 3px; display: flex; align-items: flex-end; color: #FFFFFF; text-decoration: none; background: #0C2118">
+<img src="/_blob/ebbead49b44cdb46d3e0b76589ee4bef" alt="Two members talking" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,24,17,.92) 0%, rgba(8,24,17,.4) 42%, rgba(8,24,17,0) 68%); display: block"></span>
+<span style="position: relative; width: 100%; box-sizing: border-box; padding: 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<span style="display: flex; flex-direction: column; gap: 8px"><span class="d" style="font-size: 36px">Meeting room</span><span style="font-size: 16px; color: #E4ECE4">A room with a screen, by the hour.</span></span>
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--a, #D8B24C); color: var(--a, #D8B24C); display: inline-flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</span>
+</a>
+</div>
+</section>
+<section style="position: relative; background: #0C2118; color: #FFFFFF; padding: clamp(72px, 10vw, 152px) max(20px, calc(50% - 620px)); display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between">
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden"><img src="/_blob/dcb581092aee6dddaada06ae46887b42" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,24,17,.92) 0%, rgba(8,24,17,.66) 55%, rgba(8,24,17,.38) 100%); display: block"></span></div>
+<div style="position: relative; flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+<h2 class="d" style="font-size: clamp(48px, 9vw, 132px)">Come <span class="s" style="color: var(--a, #D8B24C)">see</span> it.</h2>
+<p style="margin: 0; max-width: 480px; font-size: 20px; color: #E4ECE4">Ten minutes on the floor will tell you more than any page. Message us and we'll put the kettle on.</p>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="https://wa.me/923070555515" style="background: var(--a, #D8B24C); color: #0C2118">WhatsApp +92 307 0555515</a>
+<a class="btn" href="Contact.dc.html" style="border: 1px solid #FFFFFF; color: #FFFFFF">Book a visit</a>
+</div>
+</section>
+
+<footer style="background: #0C2118; color: #FFFFFF; padding: 56px max(20px, calc(50% - 620px)) 0; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px 32px; font-size: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Find us</div><div>First Floor, 38-A CCA, Sector C<br>DHA Phase 5, Lahore</div></div>
+<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Talk to us</div><a href="https://wa.me/923070555515" style="padding: 9px 0; color: #FFFFFF">WhatsApp +92 307 0555515</a><a href="https://www.instagram.com/launchboxpk/" style="padding: 9px 0; color: #FFFFFF">Instagram @launchboxpk</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Hours</div><div>Members: 24 hours, every day<br>Visits: [YOUR VISITING HOURS]</div></div>
+<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Spaces</div><a href="Flexible.dc.html" style="padding: 9px 0; color: #FFFFFF">Flexible desk</a><a href="Dedicated.dc.html" style="padding: 9px 0; color: #FFFFFF">Dedicated desk</a><a href="Private.dc.html" style="padding: 9px 0; color: #FFFFFF">Private cabin</a><a href="MeetingRoom.dc.html" style="padding: 9px 0; color: #FFFFFF">Meeting room</a><a href="Events.dc.html" style="padding: 9px 0; color: #FFFFFF">Events</a><a href="Custom.dc.html" style="padding: 9px 0; color: #FFFFFF">Custom plans</a></div>
+<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Company</div><a href="About.dc.html" style="padding: 9px 0; color: #FFFFFF">About</a><a href="Careers.dc.html" style="padding: 9px 0; color: #FFFFFF">Careers</a><a href="Gallery.dc.html" style="padding: 9px 0; color: #FFFFFF">Gallery</a><a href="Blog.dc.html" style="padding: 9px 0; color: #FFFFFF">Blog</a></div>
+<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Help</div><a href="FAQ.dc.html" style="padding: 9px 0; color: #FFFFFF">FAQ</a><a href="Contact.dc.html" style="padding: 9px 0; color: #FFFFFF">Contact</a><a href="Privacy.dc.html" style="padding: 9px 0; color: #FFFFFF">Privacy policy</a><a href="Terms.dc.html" style="padding: 9px 0; color: #FFFFFF">Terms of use</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid #2C4A3B; padding: 20px 0 0; font-size: 14px; color: #B9CBBD"><span>&copy; 2026 Launchbox Coworking</span><span>Made in Lahore</span></div>
+<div aria-hidden="true" style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(72px, 20vw, 288px); font-weight: 400; letter-spacing: -0.03em; line-height: 0.8; color: #1B3D2D; white-space: nowrap; text-align: center">launchbox</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D8B24C","options":["#D8B24C","#C9A227","#E3C878","#B8C76A"]},"$preview":{"width":1440,"height":5900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#D8B24C' };
+}
+}
+</script>
+</body>
+</html>

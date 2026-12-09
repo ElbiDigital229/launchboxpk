@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flexible desk or dedicated desk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0C2118}a:hover{color:#2A6B4A}
+.d{font-family:'Instrument Serif','Iowan Old Style',Georgia,serif;font-weight:400;letter-spacing:-0.02em;line-height:1.02;margin:0;text-wrap:balance}
+.s{font-style:italic;color:#2A6B4A}
+.m{font-size:11px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:2px;font-weight:600;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;box-sizing:border-box;transition:transform .25s,filter .25s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.card:hover{transform:translateY(-3px);box-shadow:0 30px 60px -30px rgba(12,33,24,.45)}
+.ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.ph:hover img{transform:scale(1.035)}
+.mq{display:flex;width:max-content;animation:mq 60s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-size:20px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:#2A6B4A;font-weight:400}
+details[open] summary::after{content:"\2212"}
+:focus-visible{outline:2px solid #2A6B4A;outline-offset:3px}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.gal{columns:3 300px;column-gap:16px}.gal>div{break-inside:avoid;margin-bottom:16px;border-radius:3px;overflow:hidden}.gal img{display:block;width:100%;height:auto}
+.fl input{position:absolute;opacity:0;pointer-events:none}.fl label{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid #0C2118;border-radius:2px;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer}
+.fl input:checked+label,.fl:not(:has(input:checked)) label[for=f-all]{background:#0C2118;color:#FFFFFF}
+.fl input:focus-visible+label{outline:2px solid #2A6B4A;outline-offset:3px}
+.gw:has(#f-space:checked) .pp,.gw:has(#f-people:checked) .sp{display:none}
+@media (max-width:1000px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.nv{flex-wrap:nowrap!important;overflow-x:auto;width:100%;gap:24px!important;white-space:nowrap;scrollbar-width:none}.g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.btn{width:100%;justify-content:center}.nv .btn{width:auto}}
+@media (prefers-reduced-motion:reduce){.mq{animation:none}.card,.btn,.ph img{transition:none}}
+</style>
+</helmet>
+<div style="--a: {{accent}}; background: #FFFFFF; color: #14201A; font-family: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.55; overflow: hidden">
+
+<div style="background: #0C2118; color: #D5E2D6; font-size: 13px; letter-spacing: 0.04em; padding: 0 max(20px, calc(50% - 620px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px">
+<span style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 0"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: var(--a, #D8B24C); display: block"></span>Open to members 24 hours, every day</span>
+<a href="https://wa.me/923070555515" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">WhatsApp +92 307 0555515</a>
+</div>
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 18px max(20px, calc(50% - 620px)); border-bottom: 1px solid #E5E0D4; background: #FFFFFF">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0C2118; padding: 10px 0">
+<span aria-hidden="true" style="width: 10px; height: 10px; background: var(--a, #D8B24C); display: block"></span>
+<span style="font-size: 15px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase">Launchbox</span>
+</a>
+<nav class="nv" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; font-size: 15px; font-weight: 500">
+<a href="Main.dc.html" style="text-decoration: none; padding: 12px 0">Spaces</a>
+<a href="Main.dc.html" style="text-decoration: none; padding: 12px 0">Pricing</a>
+<a href="About.dc.html" style="text-decoration: none; padding: 12px 0">About</a>
+<a href="Gallery.dc.html" style="text-decoration: none; padding: 12px 0">Gallery</a>
+<a href="Blog.dc.html" style="text-decoration: none; padding: 12px 0; box-shadow: inset 0 -1px 0 #0C2118">Blog</a>
+<a href="Contact.dc.html" style="text-decoration: none; padding: 12px 0">Contact</a>
+<a class="btn" href="Contact.dc.html" style="background: #0C2118; color: #FFFFFF; min-height: 44px; padding: 0 22px; font-size: 12px">Book a visit</a>
+</nav>
+</header>
+
+<section style="background: #F5F2EA; padding: clamp(40px, 5vw, 72px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 20px">
+<a href="Blog.dc.html" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600; padding: 10px 0; align-self: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: currentColor"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All posts</a>
+<div class="m" style="color: #2A6B4A">Guides</div>
+<h1 class="d" style="font-size: clamp(36px, 4.6vw, 64px); max-width: 900px">Flexible desk or dedicated desk: which one do you need?</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; color: #55615A; max-width: 640px">It comes down to how often you come in and how much you carry. Here is the maths, in rupees.</p>
+</section>
+<section style="padding: clamp(32px, 4vw, 56px) max(20px, calc(50% - 620px)) 0">
+<div class="ph" style="width: 100%; aspect-ratio: 16 / 7; background: #E9E5DA; border-radius: 3px; color: #3E5A49; position: relative; overflow: hidden"><img src="/_blob/19831964bb7070866ed51629eadf8899" alt="A member working on a laptop in the lounge" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; display: block"></div>
+</section>
+<section style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px))">
+<div style="max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; font-size: 19px; color: #2A342E">
+<p style="margin: 0">Most people who walk into Launchbox ask the same question within five minutes. Do I need my own desk, or can I just sit anywhere? The answer depends on two things: how often you'll come in, and how much you bring with you.</p>
+<h2 class="d" style="font-size: 32px; padding-top: 16px">Start with a day pass</h2>
+<p style="margin: 0">If you aren't sure coworking suits you, don't sign up for anything yet. A day pass is PKR 1,500. Come in, work a full day, and see whether you get more done than you do at home.</p>
+<p style="margin: 0">The maths from there is simple. Ten day passes cost the same as a month on a flexible desk. If you expect to come in more than ten days a month, the monthly plan is the cheaper one.</p>
+<h2 class="d" style="font-size: 32px; padding-top: 16px">The flexible desk</h2>
+<p style="margin: 0">PKR 15,000 a month gets you any open desk on the floor, whenever you turn up. You bring your laptop, find a seat, and take everything home at the end of the day.</p>
+<p style="margin: 0">It suits people who travel light, split the week between home and here, or like a different seat depending on the day.</p>
+<div class="ph" style="width: 100%; aspect-ratio: 16 / 9; background: #E9E5DA; border-radius: 3px; color: #3E5A49; position: relative; overflow: hidden"><img src="/_blob/06c58d94ab93d0fc5d78108a3f419c96" alt="Three members looking at a laptop together" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; display: block"></div>
+<h2 class="d" style="font-size: 32px; padding-top: 16px">The dedicated desk</h2>
+<p style="margin: 0">PKR 22,500 a month gets you one desk that is yours alone. Nobody else sits there. Your monitor stays plugged in, your notebook stays open, your mug stays where you left it.</p>
+<p style="margin: 0">That is PKR 7,500 more each month. It earns its keep if you use a second screen, come in most days, or simply work better when your setup is waiting for you.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding-top: 8px">
+<div style="border: 1px solid #DDD7C8; border-radius: 3px; padding: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 17px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">Pick flexible if</h3>
+<div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 3px"><path d="M4 12l5 5L20 6"/></svg><span>You work from a laptop and nothing else</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 3px"><path d="M4 12l5 5L20 6"/></svg><span>You come in two or three days a week</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 3px"><path d="M4 12l5 5L20 6"/></svg><span>You like moving around the floor</span></div>
+</div>
+<div style="border: 1px solid #DDD7C8; border-radius: 3px; padding: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 17px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">Pick dedicated if</h3>
+<div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 3px"><path d="M4 12l5 5L20 6"/></svg><span>You use a monitor, keyboard or paper files</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 3px"><path d="M4 12l5 5L20 6"/></svg><span>You come in most days</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A; margin-top: 3px"><path d="M4 12l5 5L20 6"/></svg><span>You want to sit down and start, with no setup</span></div>
+</div>
+</div>
+<h2 class="d" style="font-size: 32px; padding-top: 16px">Still not sure?</h2>
+<p style="margin: 0">Buy a few day passes and count how often you really come in. The number will make the decision for you.</p>
+</div>
+</section>
+<section style="position: relative; background: #0C2118; color: #FFFFFF; padding: clamp(72px, 10vw, 152px) max(20px, calc(50% - 620px)); display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between">
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden"><img src="/_blob/dcb581092aee6dddaada06ae46887b42" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,24,17,.92) 0%, rgba(8,24,17,.66) 55%, rgba(8,24,17,.38) 100%); display: block"></span></div>
+<div style="position: relative; flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+<h2 class="d" style="font-size: clamp(48px, 9vw, 132px)">Come <span class="s" style="color: var(--a, #D8B24C)">see</span> it.</h2>
+<p style="margin: 0; max-width: 480px; font-size: 20px; color: #E4ECE4">Ten minutes on the floor will tell you more than any page. Message us and we'll put the kettle on.</p>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="https://wa.me/923070555515" style="background: var(--a, #D8B24C); color: #0C2118">WhatsApp +92 307 0555515</a>
+<a class="btn" href="Contact.dc.html" style="border: 1px solid #FFFFFF; color: #FFFFFF">Book a visit</a>
+</div>
+</section>
+
+<footer style="background: #0C2118; color: #FFFFFF; padding: 56px max(20px, calc(50% - 620px)) 0; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px 32px; font-size: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Find us</div><div>First Floor, 38-A CCA, Sector C<br>DHA Phase 5, Lahore</div></div>
+<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Talk to us</div><a href="https://wa.me/923070555515" style="padding: 9px 0; color: #FFFFFF">WhatsApp +92 307 0555515</a><a href="https://www.instagram.com/launchboxpk/" style="padding: 9px 0; color: #FFFFFF">Instagram @launchboxpk</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Hours</div><div>Members: 24 hours, every day<br>Visits: [YOUR VISITING HOURS]</div></div>
+<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Spaces</div><a href="Flexible.dc.html" style="padding: 9px 0; color: #FFFFFF">Flexible desk</a><a href="Dedicated.dc.html" style="padding: 9px 0; color: #FFFFFF">Dedicated desk</a><a href="Private.dc.html" style="padding: 9px 0; color: #FFFFFF">Private cabin</a><a href="MeetingRoom.dc.html" style="padding: 9px 0; color: #FFFFFF">Meeting room</a><a href="Events.dc.html" style="padding: 9px 0; color: #FFFFFF">Events</a><a href="Custom.dc.html" style="padding: 9px 0; color: #FFFFFF">Custom plans</a></div>
+<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Company</div><a href="About.dc.html" style="padding: 9px 0; color: #FFFFFF">About</a><a href="Careers.dc.html" style="padding: 9px 0; color: #FFFFFF">Careers</a><a href="Gallery.dc.html" style="padding: 9px 0; color: #FFFFFF">Gallery</a><a href="Blog.dc.html" style="padding: 9px 0; color: #FFFFFF">Blog</a></div>
+<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Help</div><a href="FAQ.dc.html" style="padding: 9px 0; color: #FFFFFF">FAQ</a><a href="Contact.dc.html" style="padding: 9px 0; color: #FFFFFF">Contact</a><a href="Privacy.dc.html" style="padding: 9px 0; color: #FFFFFF">Privacy policy</a><a href="Terms.dc.html" style="padding: 9px 0; color: #FFFFFF">Terms of use</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid #2C4A3B; padding: 20px 0 0; font-size: 14px; color: #B9CBBD"><span>&copy; 2026 Launchbox Coworking</span><span>Made in Lahore</span></div>
+<div aria-hidden="true" style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(72px, 20vw, 288px); font-weight: 400; letter-spacing: -0.03em; line-height: 0.8; color: #1B3D2D; white-space: nowrap; text-align: center">launchbox</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D8B24C","options":["#D8B24C","#C9A227","#E3C878","#B8C76A"]},"$preview":{"width":1440,"height":4600}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#D8B24C' };
+}
+}
+</script>
+</body>
+</html>
