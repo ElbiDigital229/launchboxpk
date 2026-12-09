@@ -32,7 +32,9 @@ PAGES = {
     "Contact": "contact", "FAQ": "faq", "Privacy": "privacy", "Terms": "terms",
     "Gallery": "gallery", "Flexible": "flexible-desk", "Dedicated": "dedicated-desk",
     "Private": "private-cabins", "MeetingRoom": "meeting-room", "Events": "events",
-    "Custom": "custom-plans",
+    "Custom": "custom-plans", "Pricing": "pricing", "OurCommunity": "our-community",
+    "DhaPhase5": "dha-phase-5", "CoworkingDhaLahore": "coworking-dha-lahore",
+    "CoworkingSpaceLahore": "coworking-space-lahore",
 }
 
 # Pages that don't exist on the live site yet: head is generated.
@@ -96,11 +98,37 @@ FIXES = [
     ("The lounge and terrace, for your event.", "The lounge, for your event."),
     ("for teams of five or more", "for teams of four or more"),
     ("Five people minimum.", "Four people minimum."),
+    ("Five or more", "Four or more"),
+    ("five or more", "four or more"),
+    ("Five people or more", "Four people or more"),
+    ("Open desks, private cabins, a lounge, a cafe and a terrace.", "Open desks, glass cabins, meeting rooms and a lounge."),
+    ("Yes. Members have access 24 hours a day, every day.",
+     "We're open Monday to Saturday, 9 AM to 9 PM. Private cabin teams can arrange 24/7 access."),
+    ("Launchbox members have access 24 hours a day, every day.",
+     "Launchbox is open Monday to Saturday, 9 AM to 9 PM, and private cabin teams can arrange 24/7 access."),
+    ("Members have access 24 hours a day.", "Monday to Saturday, 9 AM to 9 PM. Private cabin teams can arrange 24/7 access."),
+    ("Parking is free, so the day", "Parking is close by, so the day"),
+    ("Parking is free.", "Parking is available near the building."),
+    ("There is a phone booth, plus a lounge and a terrace.", "There are phone booths and a lounge."),
+    ("free parking, and use of the lounge, terrace and phone booth.", "parking nearby, and use of the lounge, kitchen and phone booths."),
+    ("and free parking.", "and parking nearby."),
+    ("Two floors in Phase 5, with", "One building in Phase 5, with"),
+    ("[YOUR DAY PASS HOURS]", "Mon&ndash;Sat, 9&ndash;9"),
+    ("[YOUR DEPOSIT AND NOTICE TERMS]",
+     "No. We don't take a security deposit on any plan. You pay for the month you're using, due at the start of each billing month."),
+    ("[YOUR PAYMENT METHODS]", "Bank transfer, JazzCash, EasyPaisa or cash."),
     ("[YOUR EMAIL]", EMAIL),
     ("[YOUR VISITING HOURS]", HOURS_SHORT),
     # amenities we can't show: the space has no terrace or foosball table
     (">Terrace<", ">Kitchen<"),
     (">Foosball<", ">Meeting rooms<"),
+]
+
+# the dark stat strips: (label regex, replacement number + label)
+STAT_FIXES = [
+    (r'>24(</div><div style="color: #D5E2D6">)hours of member access, every day<', r'>24/7\1access for private cabin teams<'),
+    (r'>2(</div><div style="color: #D5E2D6">)floors in DHA (?:Phase 5|Lahore)<', r'>4.9\1stars on Google, from 35 reviews<'),
+    (r'>0(</div><div style="color: #D5E2D6">)rupees to park<', r'>0\1rupees security deposit, on any plan<'),
 ]
 
 # (old, new) for one page; each must match at least once.
@@ -112,17 +140,30 @@ PAGE_FIXES = {
         ("Members get in around the clock,", "Private cabin teams get in around the clock,"),
         (">24-hour access<", ">24/7 for cabins<"),
         ("Two floors in DHA. A desk", "One building in DHA Phase 5. A desk"),
-        ("Yes. Members have access 24 hours a day.",
-         "Private cabin teams can, 24/7. The open floor is open Monday to Saturday, 9 AM to 9 PM."),
     ],
     "About": [
         ("We opened Launchbox in [YEAR OPENED] to give", "We opened Launchbox in DHA Phase 5 to give"),
         ("We run two floors in DHA: open desks with room between them, private cabins for teams, a lounge and a terrace.",
          "We run one building in DHA Phase 5: open desks with room between them, private glass cabins for teams, meeting rooms and a lounge."),
-        (">2</div><div style=\"color: #D5E2D6\">floors in DHA Lahore<",
-         ">4.9</div><div style=\"color: #D5E2D6\">stars on Google, from 35 reviews<"),
-        (">24</div><div style=\"color: #D5E2D6\">hours of member access, every day<",
-         ">24/7</div><div style=\"color: #D5E2D6\">access for private cabin teams<"),
+    ],
+    "Pricing": [
+        (">24-hour access<", ">Mon&ndash;Sat, 9 AM to 9 PM<"),
+    ],
+    "OurCommunity": [
+        ("Or the lounge, or the terrace.", "Or the lounge."),
+        (">Night owls welcome<", ">Late finishers<"),
+        ("Members can come in at any hour. Keep it calm for whoever else is working late.",
+         "Cabin teams can stay late. Keep it calm for whoever else is still working."),
+        (">Air on the terrace<", ">Tea in the lounge<"),
+        (">Ping pong and foosball<", ">Ping pong<"),
+    ],
+    "DhaPhase5": [
+        ("[NEAREST LANDMARK], [X] minutes away", "Penta Square mall, a few minutes&rsquo; drive"),
+        ('<div style="font-size: 19px">Free</div>', '<div style="font-size: 19px">Available near the building</div>'),
+        ("Two floors on the <span", "One building on the <span"),
+    ],
+    "CoworkingDhaLahore": [
+        ("open around the clock.</h1>", "built for real work.</h1>"),
     ],
     "Gallery": [
         ("Two floors, a lounge, a cafe and the people who work here.",
@@ -134,7 +175,6 @@ PAGE_FIXES = {
          "Two screens, a dock and a keyboard you like. Set it up once and leave it."),
     ],
     "Private": [
-        ("Teams of five or more", "Teams of four or more"),
         ("Cabin sizes: [CABIN SIZES AVAILABLE]", "Cabins for teams of 4 to 6"),
     ],
     "Custom": [
@@ -155,9 +195,9 @@ PAGE_FIXES = {
 }
 
 ROLES = [  # live /careers
-    ("Sales Executive", "Full-time &middot; On-site &middot; DHA Phase 5, Lahore", "/careers/sales"),
-    ("HR Manager: Culture &amp; Hiring", "Full-time &middot; On-site &middot; DHA Phase 5, Lahore", "/careers/hr-manager"),
-    ("Content Creators", "Freelance &middot; DHA Phase 5, Lahore", "/careers/content-creator"),
+    ("Sales Executive", "Sales &middot; Full-time &middot; DHA Phase 5, Lahore", "/careers/sales"),
+    ("HR Manager: Culture &amp; Hiring", "People &middot; Full-time &middot; DHA Phase 5, Lahore", "/careers/hr-manager"),
+    ("Content Creators", "Marketing &middot; Freelance &middot; DHA Phase 5, Lahore", "/careers/content-creator"),
 ]
 
 EXTRA_CSS = """
@@ -281,27 +321,19 @@ def common(name, body):
                   LOGO, body, count=1)
     for old, new in FIXES:
         body = body.replace(old, new)
+    for pat, new in STAT_FIXES:
+        body = re.sub(pat, new, body)
     for old, new in PAGE_FIXES.get(name, []):
         body = must_replace(body, old, new, name)
-    # footer: email, plus the area pages so they keep their internal links
+    # footer: add the email; the canvas links the area pages in the bottom strip
     body = must_replace(body, '>Instagram @launchboxpk</a></div>',
                         f'>Instagram @launchboxpk</a><a href="mailto:{EMAIL}" style="padding: 9px 0; color: #FFFFFF">{EMAIL}</a></div>', name)
-    areas = ('<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Areas</div>'
-             '<a href="/coworking-space-lahore" style="padding: 9px 0; color: #FFFFFF">Coworking in Lahore</a>'
-             '<a href="/coworking-dha-lahore" style="padding: 9px 0; color: #FFFFFF">Coworking in DHA</a>'
-             '<a href="/dha-phase-5" style="padding: 9px 0; color: #FFFFFF">DHA Phase 5</a>'
-             '<a href="/pricing" style="padding: 9px 0; color: #FFFFFF">All prices</a></div>\n</div>\n'
-             '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top')
-    body = must_replace(body, '</div>\n<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top', areas, name)
     # live nav/footer pages the canvas has no slot for: keep them linked from every page
     body = must_replace(body, '<div class="m" style="color: #9DC7A6; padding-bottom: 8px">Spaces</div>',
                         '<div class="m" style="color: #9DC7A6; padding-bottom: 8px">Spaces</div><a href="/day-pass" style="padding: 9px 0; color: #FFFFFF">Day pass</a>', name)
     body = must_replace(body, '<a href="/careers" style="padding: 9px 0; color: #FFFFFF">Careers</a>',
-                        '<a href="/careers" style="padding: 9px 0; color: #FFFFFF">Careers</a><a href="/our-community" style="padding: 9px 0; color: #FFFFFF">Community</a><a href="/services" style="padding: 9px 0; color: #FFFFFF">Services</a>', name)
+                        '<a href="/careers" style="padding: 9px 0; color: #FFFFFF">Careers</a><a href="/services" style="padding: 9px 0; color: #FFFFFF">Services</a>', name)
     body = tighten(body)
-    # 7 footer columns instead of 6: let them sit on one row at desktop width
-    body = must_replace(body, 'grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px 32px; font-size: 16px',
-                        'grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 32px 28px; font-size: 16px', name)
     return body
 
 
@@ -465,18 +497,28 @@ def build_legal(body, key):
 
 
 def build_careers(body):
-    a = body.index('>Open roles</h2>')
-    first = body.index("[ROLE TITLE]", a)
-    row_a = body.rindex('<div style="', 0, body.rindex("<div", 0, body.rindex("<h3", 0, first)))
-    last = body.rindex("Apply on WhatsApp</a>")
-    row_b = body.index("</div>", last) + len("</div>")
-    tmpl = body[row_a:body.index("</div>", body.index("Apply on WhatsApp</a>", a)) + len("</div>")]
-    rows = []
+    row = re.compile(r'<div style="[^"]*">\n<div style="[^"]*"><h3 class="d"[^>]*>\[ROLE TITLE\]</h3><div style="[^"]*">[^<]*</div></div>\n<a class="btn" href="#apply".*?</a>\n</div>', re.S)
+    spans = [m.span() for m in row.finditer(body)]
+    rows = [body[a:b] for a, b in spans]
+    if not rows:
+        raise SystemExit("[Careers] role rows not found")
+    tmpl = rows[0]
+    out = []
     for title, kind, href in ROLES:
-        r = tmpl.replace("[ROLE TITLE]", title).replace("[Full-time or part-time] &middot; DHA, Lahore", kind)
-        r = r.replace('href="https://wa.me/923070555515"', f'href="{href}"').replace("Apply on WhatsApp", "See the role")
-        rows.append(r)
-    return body[:row_a] + "\n".join(rows) + body[row_b:]
+        r = tmpl.replace("[ROLE TITLE]", title)
+        r = re.sub(r'(<h3[^>]*>[^<]*</h3><div style="[^"]*">)[^<]*', lambda m: m.group(1) + kind, r)
+        r = r.replace('href="#apply"', f'href="{href}"')
+        out.append(r)
+    start, end = spans[0][0], spans[-1][1]
+    body = body[:start] + "\n".join(out) + body[end:]
+    # perks we have no policy text for
+    body = re.sub(r'<div style="border-top[^"]*">(?:<svg[^>]*>(?:(?!</svg>).)*</svg>)?<h3 class="d"[^>]*>\[(?:YOUR LEAVE POLICY|OTHER BENEFITS)\]</h3><p[^>]*>[^<]*</p></div>\n?', "", body, flags=re.S)
+    return body
+
+
+def drop_quotes(body):
+    a, b = section_around(body, "What members <span")
+    return body[:a] + body[b:]
 
 
 def drop_team(body):
@@ -507,7 +549,28 @@ def new_head(path, title, desc):
     return h
 
 
+def sync_faq_schema(head, body):
+    """FAQPage markup must describe the questions the page shows: rebuild it from the
+    visible <details>, or drop it when the new layout has no FAQ."""
+    qa = [(html.unescape(re.sub(r"<[^>]+>", "", q)).strip(), html.unescape(re.sub(r"<[^>]+>", "", a)).strip())
+          for q, a in re.findall(r"<summary>(.*?)</summary>\s*<p[^>]*>(.*?)</p>", body, re.S)]
+
+    def swap(m):
+        try:
+            d = json.loads(m.group(1))
+        except ValueError:
+            return m.group(0)
+        if not (isinstance(d, dict) and d.get("@type") == "FAQPage"):
+            return m.group(0)
+        if not qa:
+            return ""
+        d["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]
+        return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', swap, head, flags=re.S)
+
+
 def page(head, fonts, css, body, scripts):
+    head = sync_faq_schema(head, body)
     head = re.sub(r'<meta name="viewport"[^>]*>\s*', "", head)
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n" + head + "\n"
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -545,6 +608,15 @@ def main():
             body = build_legal(body, path)
         elif name == "Careers":
             body = build_careers(body)
+            # /api/enquiry takes no files: drop the CV upload (the copy above the form
+            # already says to send the CV on WhatsApp or by email)
+            body, n = re.subn(r'<div style="[^"]*"><label for="a-cv"[^>]*>[^<]*</label><input[^>]*type="file"[^>]*></div>\n?', "", body)
+            if n != 1:
+                raise SystemExit("[Careers] CV upload field not found")
+            body = forms(name, body, "Job application")
+            scripts.append(ENQUIRY_JS)
+        elif name == "OurCommunity":
+            body = drop_quotes(body)
         elif name == "About":
             body = drop_team(body)
         if path in NEW_HEADS:

@@ -26,6 +26,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:#2A6B4A;font-weight:400}
 details[open] summary::after{content:"\2212"}
 :focus-visible{outline:2px solid #2A6B4A;outline-offset:3px}
+.t{min-width:760px;border-collapse:separate;border-spacing:0;overflow:clip}.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
 .g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .gal{columns:3 300px;column-gap:16px}.gal>div{break-inside:avoid;margin-bottom:16px;border-radius:3px;overflow:hidden}.gal img{display:block;width:100%;height:auto}
 .fl input{position:absolute;opacity:0;pointer-events:none}.fl label{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid #0C2118;border-radius:2px;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer}
@@ -51,7 +52,7 @@ details[open] summary::after{content:"\2212"}
 </a>
 <nav class="nv" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; font-size: 15px; font-weight: 500">
 <a href="Main.dc.html" style="text-decoration: none; padding: 12px 0">Spaces</a>
-<a href="Main.dc.html" style="text-decoration: none; padding: 12px 0">Pricing</a>
+<a href="Pricing.dc.html" style="text-decoration: none; padding: 12px 0">Pricing</a>
 <a href="About.dc.html" style="text-decoration: none; padding: 12px 0">About</a>
 <a href="Gallery.dc.html" style="text-decoration: none; padding: 12px 0">Gallery</a>
 <a href="Blog.dc.html" style="text-decoration: none; padding: 12px 0">Blog</a>
@@ -61,56 +62,143 @@ details[open] summary::after{content:"\2212"}
 </header>
 
 <section style="background: #F5F2EA; padding: clamp(56px, 7vw, 112px) max(20px, calc(50% - 620px)); display: flex; flex-wrap: wrap; align-items: center; gap: 56px 88px">
-<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 28px">
+<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 28px">
 <div class="m" style="color: #2A6B4A; display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 28px; height: 2px; background: var(--a, #D8B24C); display: block"></span>Careers</div>
-<h1 class="d" style="font-size: clamp(44px, 5.4vw, 80px)">Help run a place people <span class="s">look forward</span> to coming to.</h1>
+<h1 class="d" style="font-size: clamp(44px, 5.6vw, 84px)">Help run a place people <span class="s">look forward</span> to coming to.</h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #55615A; max-width: 540px">We're a small team looking after a busy floor. If you like people, notice details and don't wait to be asked, you'd fit in.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="#roles" style="background: #0C2118; color: #FFFFFF">See open roles <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn" href="#apply" style="border: 1px solid #0C2118; color: #0C2118">Send your CV</a>
+</div>
 </div>
 <div style="flex: 1 1 380px; position: relative">
 <span aria-hidden="true" style="position: absolute; inset: 14px -14px -14px 14px; border: 1px solid var(--a, #D8B24C); border-radius: 3px; display: block"></span>
-<div class="ph" style="position: relative; width: 100%; aspect-ratio: 4 / 3; background: #E4DFD2; border-radius: 3px; color: #3E5A49; position: relative; overflow: hidden"><img src="/_blob/b737060fef49f2880be40443795e85d6" alt="A group photo in front of the mural" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block"></div>
+<div class="ph" style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 3px; position: relative; overflow: hidden"><img src="/_blob/b737060fef49f2880be40443795e85d6" alt="A group photo in front of the mural" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block"></div>
 </div>
 </section>
-<section style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 40px">
-<h2 class="d" style="font-size: clamp(36px, 4.4vw, 62px)">Why work here</h2>
+<section style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="color: #2A6B4A; display: flex; align-items: center; gap: 14px"><span>01</span><span aria-hidden="true" style="width: 36px; height: 1px; background: #2A6B4A; display: block"></span><span>The job</span></div>
+<p class="d" style="font-size: clamp(34px, 4.4vw, 66px); max-width: 1040px">Our members come here to do their best work. Your job is to make that <span class="s">easy.</span></p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px">
+<div class="ph" style="flex: 2 1 480px; aspect-ratio: 16 / 10; border-radius: 3px; position: relative; overflow: hidden"><img src="/_blob/06c58d94ab93d0fc5d78108a3f419c96" alt="Three members looking at a laptop together" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; display: block"></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 16px">
+<div class="ph" style="width: 100%; aspect-ratio: 16 / 10; border-radius: 3px; position: relative; overflow: hidden"><img src="/_blob/0d90570fe2f881745f9416692af268cd" alt="A member smiling on the coworking floor" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block"></div>
+<div class="ph" style="width: 100%; aspect-ratio: 16 / 10; border-radius: 3px; position: relative; overflow: hidden"><img src="/_blob/ebbead49b44cdb46d3e0b76589ee4bef" alt="Two members talking" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block"></div>
+</div>
+</div>
+</section>
+<section style="background: #F5F2EA; padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 64px">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="color: #2A6B4A; display: flex; align-items: center; gap: 14px"><span>02</span><span aria-hidden="true" style="width: 36px; height: 1px; background: #2A6B4A; display: block"></span><span>Why work here</span></div>
+<h2 class="d" style="font-size: clamp(40px, 5vw, 76px); max-width: 860px">Small team, <span class="s">real say.</span></h2>
+</div>
+</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 48px">
 <div style="border-top: 1px solid #0C2118; padding-top: 28px; display: flex; flex-direction: column; gap: 16px">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg>
-<h3 class="d" style="font-size: 30px">Small team, real say</h3>
+<h3 class="d" style="font-size: 30px">You will own things</h3>
 <p style="margin: 0; color: #55615A">There is no head office. If you see a better way to do something, you'll probably be the one who gets to do it.</p>
 </div>
 <div style="border-top: 1px solid #0C2118; padding-top: 28px; display: flex; flex-direction: column; gap: 16px">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>
-<h3 class="d" style="font-size: 30px">You'll know the members</h3>
+<h3 class="d" style="font-size: 30px">You will know the members</h3>
 <p style="margin: 0; color: #55615A">Freelancers, founders, remote teams. You'll learn what they are building and help their day go well.</p>
 </div>
 <div style="border-top: 1px solid #0C2118; padding-top: 28px; display: flex; flex-direction: column; gap: 16px">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>
-<h3 class="d" style="font-size: 30px">See how a business runs</h3>
+<h3 class="d" style="font-size: 30px">You will see how a business runs</h3>
 <p style="margin: 0; color: #55615A">Sales, operations, community, money. On a team this size you get close to all of it.</p>
 </div>
 </div>
 </section>
-<section style="background: #F5F2EA; padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 32px">
-<h2 class="d" style="font-size: clamp(36px, 4.4vw, 62px)">Open roles</h2>
-<div style="border-top: 1px solid #0C2118">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 0; border-bottom: 1px solid #CFC8B6">
-<div><h3 style="margin: 0; font-size: 24px; font-weight: 600">[ROLE TITLE]</h3><div style="color: #55615A">[Full-time or part-time] &middot; DHA, Lahore</div></div>
-<a class="btn" href="https://wa.me/923070555515" style="border: 1px solid #0C2118; color: #0C2118">Apply on WhatsApp</a>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 0; border-bottom: 1px solid #CFC8B6">
-<div><h3 style="margin: 0; font-size: 24px; font-weight: 600">[ROLE TITLE]</h3><div style="color: #55615A">[Full-time or part-time] &middot; DHA, Lahore</div></div>
-<a class="btn" href="https://wa.me/923070555515" style="border: 1px solid #0C2118; color: #0C2118">Apply on WhatsApp</a>
+<section style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-wrap: wrap; align-items: center; gap: 48px 88px">
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 28px">
+<div class="m" style="color: #2A6B4A; display: flex; align-items: center; gap: 14px"><span>03</span><span aria-hidden="true" style="width: 36px; height: 1px; background: #2A6B4A; display: block"></span><span>A day on the floor</span></div>
+<h2 class="d" style="font-size: clamp(40px, 5vw, 76px)">What the work <span class="s">looks like.</span></h2>
+<div style="border-bottom: 1px solid #DDD7C8">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #DDD7C8"><h3 class="d" style="font-size: 30px; flex: 0 0 140px">Morning</h3><p style="margin: 0; flex: 1 1 260px; color: #55615A">Open up, get the coffee going, and walk the floor before the first members arrive.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #DDD7C8"><h3 class="d" style="font-size: 30px; flex: 0 0 140px">Midday</h3><p style="margin: 0; flex: 1 1 260px; color: #55615A">Show visitors round, answer WhatsApp, and fix whatever needs fixing before anyone has to ask twice.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #DDD7C8"><h3 class="d" style="font-size: 30px; flex: 0 0 140px">Evening</h3><p style="margin: 0; flex: 1 1 260px; color: #55615A">Close out the day, restock, and write down what tomorrow needs.</p></div>
 </div>
 </div>
-<p style="margin: 0; max-width: 620px; color: #2F3A33">Nothing here that fits? Send your CV to [YOUR EMAIL] anyway and tell us what you're good at. We keep good people in mind.</p>
+<div class="ph" style="flex: 1 1 380px; aspect-ratio: 4 / 5; border-radius: 3px; position: relative; overflow: hidden"><img src="/_blob/19831964bb7070866ed51629eadf8899" alt="A member working on a laptop in the lounge" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; display: block"></div>
 </section>
-<section style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 40px">
-<h2 class="d" style="font-size: clamp(36px, 4.4vw, 62px)">How hiring works</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
-<div style="border-top: 1px solid #0C2118; padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><div class="d" style="font-size: 44px; color: #2A6B4A">1</div><h3 style="margin: 0; font-size: 22px; font-weight: 600">Send your CV</h3><p style="margin: 0; color: #55615A">On WhatsApp or by email. A few lines on why you want the job help more than a cover letter.</p></div>
-<div style="border-top: 1px solid #0C2118; padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><div class="d" style="font-size: 44px; color: #2A6B4A">2</div><h3 style="margin: 0; font-size: 22px; font-weight: 600">A short call</h3><p style="margin: 0; color: #55615A">Twenty minutes to talk through the role and answer your questions.</p></div>
-<div style="border-top: 1px solid #0C2118; padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><div class="d" style="font-size: 44px; color: #2A6B4A">3</div><h3 style="margin: 0; font-size: 22px; font-weight: 600">Come in</h3><p style="margin: 0; color: #55615A">Spend an afternoon on the floor with the team, so both sides know what they're signing up for.</p></div>
+<section style="background: #0C2118; color: #FFFFFF; padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="color: #9DC7A6; display: flex; align-items: center; gap: 14px"><span>04</span><span aria-hidden="true" style="width: 36px; height: 1px; background: #9DC7A6; display: block"></span><span>What you get</span></div>
+<h2 class="d" style="font-size: clamp(40px, 5vw, 76px)">The <span class="s" style="color: var(--a, #D8B24C)">perks.</span></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 48px">
+<div style="border-top: 1px solid #2C4A3B; padding-top: 28px; display: flex; flex-direction: column; gap: 14px"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #D8B24C"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3"/></svg><h3 class="d" style="font-size: 28px">Tea and coffee, on the house</h3><p style="margin: 0; color: #B9CBBD">The same pot the members drink from.</p></div>
+<div style="border-top: 1px solid #2C4A3B; padding-top: 28px; display: flex; flex-direction: column; gap: 14px"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #D8B24C"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg><h3 class="d" style="font-size: 28px">Free parking</h3><p style="margin: 0; color: #B9CBBD">No circling the block before your shift.</p></div>
+<div style="border-top: 1px solid #2C4A3B; padding-top: 28px; display: flex; flex-direction: column; gap: 14px"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #D8B24C"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3 class="d" style="font-size: 28px">[YOUR LEAVE POLICY]</h3><p style="margin: 0; color: #B9CBBD">[Annual leave, public holidays, sick days]</p></div>
+<div style="border-top: 1px solid #2C4A3B; padding-top: 28px; display: flex; flex-direction: column; gap: 14px"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #D8B24C"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3 class="d" style="font-size: 28px">[OTHER BENEFITS]</h3><p style="margin: 0; color: #B9CBBD">[Salary range, bonuses, training, anything else you offer]</p></div>
+</div>
+</section>
+<section id="roles" style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 64px">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="color: #2A6B4A; display: flex; align-items: center; gap: 14px"><span>05</span><span aria-hidden="true" style="width: 36px; height: 1px; background: #2A6B4A; display: block"></span><span>Open roles</span></div>
+<h2 class="d" style="font-size: clamp(40px, 5vw, 76px); max-width: 860px">Where we need <span class="s">a hand.</span></h2>
+</div>
+<p style="margin: 0; max-width: 400px; font-size: 18px; color: #55615A">Every role is based at the space in DHA Phase 5, Lahore.</p>
+</div>
+<div style="border-top: 1px solid #0C2118">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 28px 0; border-bottom: 1px solid #DDD7C8">
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 class="d" style="font-size: 34px">[ROLE TITLE]</h3><div style="color: #55615A">[Team] &middot; [Full-time or part-time] &middot; DHA Phase 5, Lahore</div></div>
+<a class="btn" href="#apply" style="border: 1px solid #0C2118; color: #0C2118">Apply <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 28px 0; border-bottom: 1px solid #DDD7C8">
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 class="d" style="font-size: 34px">[ROLE TITLE]</h3><div style="color: #55615A">[Team] &middot; [Full-time or part-time] &middot; DHA Phase 5, Lahore</div></div>
+<a class="btn" href="#apply" style="border: 1px solid #0C2118; color: #0C2118">Apply <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 28px 0; border-bottom: 1px solid #DDD7C8">
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 class="d" style="font-size: 34px">[ROLE TITLE]</h3><div style="color: #55615A">[Team] &middot; [Full-time or part-time] &middot; DHA Phase 5, Lahore</div></div>
+<a class="btn" href="#apply" style="border: 1px solid #0C2118; color: #0C2118">Apply <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+<p style="margin: 0; max-width: 620px; color: #2F3A33">Nothing here that fits? Apply anyway and tell us what you're good at. We keep good people in mind.</p>
+</section>
+<section style="background: #F5F2EA; padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 64px">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="color: #2A6B4A; display: flex; align-items: center; gap: 14px"><span>06</span><span aria-hidden="true" style="width: 36px; height: 1px; background: #2A6B4A; display: block"></span><span>How hiring works</span></div>
+<h2 class="d" style="font-size: clamp(40px, 5vw, 76px); max-width: 860px">Three steps, <span class="s">no surprises.</span></h2>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 48px">
+<div style="border-top: 1px solid #0C2118; padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><div class="d" style="font-size: 64px; color: #2A6B4A">1</div><h3 class="d" style="font-size: 30px">Send your CV</h3><p style="margin: 0; color: #55615A">Use the form below. A few lines on why you want the job help more than a cover letter.</p></div>
+<div style="border-top: 1px solid #0C2118; padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><div class="d" style="font-size: 64px; color: #2A6B4A">2</div><h3 class="d" style="font-size: 30px">A short call</h3><p style="margin: 0; color: #55615A">Twenty minutes to talk through the role and answer your questions.</p></div>
+<div style="border-top: 1px solid #0C2118; padding-top: 24px; display: flex; flex-direction: column; gap: 10px"><div class="d" style="font-size: 64px; color: #2A6B4A">3</div><h3 class="d" style="font-size: 30px">Come in</h3><p style="margin: 0; color: #55615A">Spend an afternoon on the floor with the team, so both sides know what they're signing up for.</p></div>
+</div>
+</section>
+<section id="apply" style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px)); display: flex; flex-wrap: wrap; gap: 48px 88px; align-items: flex-start">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 24px">
+<div class="m" style="color: #2A6B4A; display: flex; align-items: center; gap: 14px"><span>07</span><span aria-hidden="true" style="width: 36px; height: 1px; background: #2A6B4A; display: block"></span><span>Apply</span></div>
+<h2 class="d" style="font-size: clamp(40px, 5vw, 76px)">Tell us about <span class="s">you.</span></h2>
+<p style="margin: 0; color: #55615A; max-width: 420px">It takes about five minutes. If you'd rather, send your CV on WhatsApp to <a href="https://wa.me/923070555515">+92 307 0555515</a> or by email to [YOUR EMAIL].</p>
+</div>
+<div style="flex: 1.4 1 440px; background: #F5F2EA; border-radius: 3px; padding: clamp(24px, 3.4vw, 48px)">
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ send }}" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="a-name" style="font-size: 15px; font-weight: 600">Your name</label><input id="a-name" name="name" type="text" autocomplete="name" required style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #8A968C; border-radius: 4px; background: #FFFFFF; font: inherit; color: #14201A"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="a-phone" style="font-size: 15px; font-weight: 600">Phone or WhatsApp</label><input id="a-phone" name="phone" type="tel" autocomplete="tel" required style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #8A968C; border-radius: 4px; background: #FFFFFF; font: inherit; color: #14201A"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="a-email" style="font-size: 15px; font-weight: 600">Email</label><input id="a-email" name="email" type="email" autocomplete="email" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #8A968C; border-radius: 4px; background: #FFFFFF; font: inherit; color: #14201A"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="a-role" style="font-size: 15px; font-weight: 600">Role you want</label><input id="a-role" name="role" type="text" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #8A968C; border-radius: 4px; background: #FFFFFF; font: inherit; color: #14201A"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="a-link" style="font-size: 15px; font-weight: 600">LinkedIn or portfolio link (optional)</label><input id="a-link" name="link" type="url" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #8A968C; border-radius: 4px; background: #FFFFFF; font: inherit; color: #14201A"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="a-cv" style="font-size: 15px; font-weight: 600">Your CV (PDF)</label><input id="a-cv" name="cv" type="file" accept=".pdf,.doc,.docx" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #8A968C; border-radius: 4px; background: #FFFFFF; font: inherit; color: #14201A; padding: 10px 14px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="a-why" style="font-size: 15px; font-weight: 600">Why this job?</label><textarea id="a-why" name="why" rows="4" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #8A968C; border-radius: 4px; background: #FFFFFF; font: inherit; color: #14201A; resize: vertical"></textarea></div>
+<button type="submit" class="btn" style="background: #0C2118; color: #FFFFFF; border: 0; cursor: pointer; font-family: inherit; align-self: flex-start">Send application</button>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px 0"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #2A6B4A"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><h2 class="d" style="font-size: 36px">Thanks, we've got it.</h2><p style="margin: 0; color: #55615A; max-width: 420px">We read every application and will come back to you either way.</p></div>
+</sc-if>
 </div>
 </section>
 
@@ -120,19 +208,19 @@ details[open] summary::after{content:"\2212"}
 <div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Talk to us</div><a href="https://wa.me/923070555515" style="padding: 9px 0; color: #FFFFFF">WhatsApp +92 307 0555515</a><a href="https://www.instagram.com/launchboxpk/" style="padding: 9px 0; color: #FFFFFF">Instagram @launchboxpk</a></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Hours</div><div>Members: 24 hours, every day<br>Visits: [YOUR VISITING HOURS]</div></div>
 <div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Spaces</div><a href="Flexible.dc.html" style="padding: 9px 0; color: #FFFFFF">Flexible desk</a><a href="Dedicated.dc.html" style="padding: 9px 0; color: #FFFFFF">Dedicated desk</a><a href="Private.dc.html" style="padding: 9px 0; color: #FFFFFF">Private cabin</a><a href="MeetingRoom.dc.html" style="padding: 9px 0; color: #FFFFFF">Meeting room</a><a href="Events.dc.html" style="padding: 9px 0; color: #FFFFFF">Events</a><a href="Custom.dc.html" style="padding: 9px 0; color: #FFFFFF">Custom plans</a></div>
-<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Company</div><a href="About.dc.html" style="padding: 9px 0; color: #FFFFFF">About</a><a href="Careers.dc.html" style="padding: 9px 0; color: #FFFFFF">Careers</a><a href="Gallery.dc.html" style="padding: 9px 0; color: #FFFFFF">Gallery</a><a href="Blog.dc.html" style="padding: 9px 0; color: #FFFFFF">Blog</a></div>
+<div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Company</div><a href="About.dc.html" style="padding: 9px 0; color: #FFFFFF">About</a><a href="OurCommunity.dc.html" style="padding: 9px 0; color: #FFFFFF">Our community</a><a href="Pricing.dc.html" style="padding: 9px 0; color: #FFFFFF">Pricing</a><a href="Careers.dc.html" style="padding: 9px 0; color: #FFFFFF">Careers</a><a href="Gallery.dc.html" style="padding: 9px 0; color: #FFFFFF">Gallery</a><a href="Blog.dc.html" style="padding: 9px 0; color: #FFFFFF">Blog</a></div>
 <div style="display: flex; flex-direction: column"><div class="m" style="color: #9DC7A6; padding-bottom: 8px">Help</div><a href="FAQ.dc.html" style="padding: 9px 0; color: #FFFFFF">FAQ</a><a href="Contact.dc.html" style="padding: 9px 0; color: #FFFFFF">Contact</a><a href="Privacy.dc.html" style="padding: 9px 0; color: #FFFFFF">Privacy policy</a><a href="Terms.dc.html" style="padding: 9px 0; color: #FFFFFF">Terms of use</a></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid #2C4A3B; padding: 20px 0 0; font-size: 14px; color: #B9CBBD"><span>&copy; 2026 Launchbox Coworking</span><span>Made in Lahore</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid #2C4A3B; padding: 20px 0 0; font-size: 14px; color: #B9CBBD"><span>&copy; 2026 Launchbox Coworking</span><span style="display: flex; flex-wrap: wrap; gap: 0 24px"><a href="DhaPhase5.dc.html" style="color: #B9CBBD; text-decoration: none; padding: 12px 0">Coworking in DHA Phase 5</a><a href="CoworkingDhaLahore.dc.html" style="color: #B9CBBD; text-decoration: none; padding: 12px 0">Coworking in DHA Lahore</a><a href="CoworkingSpaceLahore.dc.html" style="color: #B9CBBD; text-decoration: none; padding: 12px 0">Coworking space in Lahore</a></span></div>
 <div aria-hidden="true" style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(72px, 20vw, 288px); font-weight: 400; letter-spacing: -0.03em; line-height: 0.8; color: #1B3D2D; white-space: nowrap; text-align: center">launchbox</div>
 </footer>
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D8B24C","options":["#D8B24C","#C9A227","#E3C878","#B8C76A"]},"$preview":{"width":1440,"height":3400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D8B24C","options":["#D8B24C","#C9A227","#E3C878","#B8C76A"]},"$preview":{"width":1440,"height":7400}}'>
 class Component extends DCLogic {
 renderVals() {
-return { accent: this.props.accent ?? '#D8B24C' };
+return { accent: this.props.accent ?? '#D8B24C', sent: !!(this.state && this.state.sent), notSent: !(this.state && this.state.sent), send: (e) => { e.preventDefault(); this.setState({ sent: true }); } };
 }
 }
 </script>
