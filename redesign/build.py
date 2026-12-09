@@ -434,7 +434,7 @@ def build_blog(body):
     return body[:a] + grid_open + cards + "\n" + body[b:]
 
 
-def build_post(body, post, prose):
+def build_post(body, post, prose, related=(), card_tmpl=None):
     a, b = section_around(body, "All posts</a>")
     sec = body[a:b]
     sec = re.sub(r'(<div class="m"[^>]*>)[^<]*(</div>)', lambda m: m.group(1) + html.escape(post["category"]) + m.group(2), sec, count=1)
@@ -446,8 +446,32 @@ def build_post(body, post, prose):
     body = re.sub(r'(aspect-ratio: 16 / 7[^>]*><img src=")[^"]*" alt="[^"]*"',
                   lambda m: f'{m.group(1)}/{post["img"].rsplit(".", 1)[0]}.webp" alt=""', body, count=1)
     a, b = section_around(body, "Most people who walk into Launchbox")
-    sec = '<section style="padding: clamp(64px, 8.5vw, 136px) max(20px, calc(50% - 620px))">\n<div class="prose">\n' + prose + "\n</div>\n</section>"
-    return body[:a] + sec + body[b:]
+    heads = []
+
+    def anchor(m):
+        slug = re.sub(r"[^a-z0-9]+", "-", _txt(m.group(2)).lower()).strip("-")
+        heads.append((slug, _txt(m.group(2))))
+        return f'<h2{m.group(1)} id="{slug}">{m.group(2)}</h2>'
+    prose = re.sub(r"<h2([^>]*)>(.*?)</h2>", anchor, prose, flags=re.S)
+    toc = ""
+    if len(heads) >= 3:
+        toc = ('<nav aria-label="On this page" style="border-top: 1px solid #0C2118; border-bottom: 1px solid #DDD7C8; padding: 16px 0; margin: 0 0 32px">'
+               '<div class="m" style="color: #2A6B4A; padding-bottom: 8px">On this page</div>'
+               + "".join(f'<a href="#{s_}" style="display: block; padding: 6px 0; font-size: 17px">{html.escape(t)}</a>' for s_, t in heads) + "</nav>")
+    sec = ('<section style="padding: clamp(35px, 4.68vw, 75px) max(20px, calc(50% - 620px))">\n<div class="prose">\n'
+           + toc + prose + "\n</div>\n</section>")
+    body = body[:a] + sec + body[b:]
+    if related and card_tmpl:
+        cards = "\n".join(card_from(card_tmpl, p) for p in related)
+        more = ('<section style="background: #F5F2EA; padding: clamp(35px, 4.68vw, 75px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 32px">\n'
+                '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px">'
+                '<h2 class="d" style="font-size: clamp(30px, 3.6vw, 50px)">Keep <span class="s">reading.</span></h2>'
+                '<a href="/blog" style="font-weight: 600; padding: 10px 0">All articles &rarr;</a></div>\n'
+                '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">\n' + cards + "\n</div>\n</section>")
+        i = body.rindex('Come <span class="s"')
+        c = body.rindex("<section", 0, i)
+        body = body[:c] + more + "\n" + body[c:]
+    return body
 
 
 def _date(iso):
@@ -526,11 +550,160 @@ def drop_team(body):
     return body[:a] + body[b:]
 
 
+
+# ---------- copy carried over from the live pages (SEO) ----------
+# The canvas pages are about half as long as the live ones. These live sections go back
+# in, restyled, just before the closing "Come see it" banner. Titles match the live h2s.
+LIVE_SECTIONS = {
+    "": ["Why we built it", "Questions, answered."],
+    "private-cabins": ["Your own room, inside a working community", "Everything an office gives you",
+                       "From first visit to move-in", "Before you move in"],
+    "flexible-desk": ["A real workspace without being tied", "Everything you need to do your best work",
+                      "Is a flexible desk right for you?", "From first visit to first day", "Before you start"],
+    "dedicated-desk": ["Launchbox as your main office", "Everything you need to do your best work",
+                       "Is a dedicated desk right for you?", "From first visit to first day", "Before you start"],
+    "pricing": ["What’s included, always", "What you see is what you pay", "Before you sign up"],
+    "dha-phase-5": ["What’s near us in DHA Phase 5", "Things to do in DHA Phase 5", "Café, home, or a proper desk?",
+                    "A workspace for LUMS students", "Quick answers"],
+    "coworking-dha-lahore": ["What a coworking space in DHA actually is", "Where Lahore’s working professionals",
+                             "Quiet enough to focus", "Built for the DHA crowd", "If you recognise yourself", "Quick answers"],
+    "coworking-space-lahore": ["What a coworking space in Lahore actually is", "Coworking isn’t for everyone",
+                               "Lahore’s workforce is changing", "Why DHA Lahore is the right location",
+                               "How it actually compares", "Not just another coworking space", "Quick answers"],
+}
+ORIGIN = "origin/main"
+
+
+def live_original(path):
+    import subprocess
+    f = f"site/{path}/index.html" if path else "site/index.html"
+    r = subprocess.run(["git", "-C", str(HERE.parent), "show", f"{ORIGIN}:{f}"], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"can't read live {f} from {ORIGIN}")
+    return r.stdout
+
+
+def _txt(x):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
+
+
+def _inline(x):
+    """Keep links and emphasis, drop every other tag."""
+    x = re.sub(r"<(?:h4|h5|strong|b)[^>]*>(.*?)</(?:h4|h5|strong|b)>", r"<strong>\1</strong>: ", x, flags=re.S)
+    x = re.sub(r"<(?!/?(?:a|strong|em)\b)[^>]+>", " ", x)
+    x = re.sub(r"(</strong>): \s*:", r"\1:", x)
+    return re.sub(r"\s+", " ", x).strip().rstrip(":").strip()
+
+
+def restyle_section(sec, shade, seen_q):
+    h = re.search(r"<h2[^>]*>(.*?)</h2>", sec, re.S)
+    title = _inline(h.group(1)) if h else ""
+    sec_body = sec[h.end():] if h else sec
+    parts = []
+    qa = re.findall(r"<summary[^>]*>(.*?)</summary>(.*?)</details>", sec_body, re.S)
+    if qa:
+        items = []
+        for q, a in qa:
+            qt = _txt(q)
+            if qt.lower() in seen_q:
+                continue
+            seen_q.add(qt.lower())
+            items.append(f'<details style="border-bottom: 1px solid #DDD7C8">\n<summary>{html.escape(qt)}</summary>\n'
+                         f'<p style="margin: 0 0 24px; color: #55615A; max-width: 680px">{_inline(a)}</p>\n</details>')
+        if not items:
+            return ""
+        parts.append('<div style="border-top: 1px solid #0C2118">' + "\n".join(items) + "</div>")
+    else:
+        paras = [_inline(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", re.sub(r"<(article|div)[^>]*class=\"[^\"]*(card|item|feature|step)[^\"]*\".*?</\1>", "", sec_body, flags=re.S), re.S)]
+        cards = re.findall(r"<h3[^>]*>(.*?)</h3>\s*(?:<[^>]+>\s*)*?<p[^>]*>(.*?)</p>", sec_body, re.S)
+        card_text = {_inline(c[1]) for c in cards}
+        paras = [p for p in paras if p and p not in card_text and len(p.split()) > 4]
+        if paras:
+            parts.append('<div class="prose" style="margin: 0; max-width: 760px">' + "".join(f"<p>{p}</p>" for p in paras) + "</div>")
+        if cards:
+            parts.append('<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px 36px">' + "".join(
+                f'<div style="border-top: 1px solid #0C2118; padding-top: 18px; display: flex; flex-direction: column; gap: 8px">'
+                f'<h3 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em">{_inline(t)}</h3>'
+                f'<p style="margin: 0; color: #55615A">{_inline(d)}</p></div>' for t, d in cards) + "</div>")
+        lis = [_inline(li) for li in re.findall(r"<li[^>]*>(.*?)</li>", sec_body, re.S)] if not cards else []
+        if lis:
+            parts.append('<ul class="prose" style="margin: 0; max-width: 760px">' + "".join(f"<li>{x}</li>" for x in lis) + "</ul>")
+        tables = re.findall(r"<table.*?</table>", sec_body, re.S)
+        for t in tables:
+            parts.append('<div class="prose" style="margin: 0; max-width: none">' + re.sub(r'\s(?:class|style)="[^"]*"', "", t) + "</div>")
+    if not parts:
+        return ""
+    bg = "background: #F5F2EA; " if shade else ""
+    return (f'<section style="{bg}padding: clamp(35px, 4.68vw, 75px) max(20px, calc(50% - 620px)); display: flex; flex-direction: column; gap: 28px">\n'
+            f'<h2 class="d" style="font-size: clamp(30px, 3.6vw, 50px); max-width: 900px">{title}</h2>\n' + "\n".join(parts) + "\n</section>")
+
+
+def add_live_copy(path, body):
+    wanted = LIVE_SECTIONS.get(path)
+    if not wanted:
+        return body
+    live = live_original(path)
+    live = live[live.index("<body"):]
+    live = re.sub(r"<(script|style|svg|nav|header|footer)[^>]*>.*?</\1>", "", live, flags=re.S)
+    secs = re.findall(r"<section[^>]*>.*?</section>", live, re.S)
+    seen_q = {_txt(q).lower() for q in re.findall(r"<summary>(.*?)</summary>", body, re.S)}
+    out = []
+    for want in wanted:
+        hit = next((s for s in secs if (m := re.search(r"<h2[^>]*>(.*?)</h2>", s, re.S)) and _txt(m.group(1)).startswith(html.unescape(want))), None)
+        if hit is None:
+            raise SystemExit(f"[{path or '/'}] live section not found: {want!r}")
+        r = restyle_section(hit, len(out) % 2 == 0, seen_q)
+        if r:
+            out.append(r)
+    i = body.rindex('Come <span class="s"')
+    a = body.rindex("<section", 0, i)
+    return body[:a] + "\n".join(out) + "\n" + body[a:]
+
+
+KEYWORD_H1 = {
+    "private-cabins": "Private cabins in DHA Phase 5, Lahore",
+    "flexible-desk": "Flexible desks in DHA Phase 5, Lahore",
+    "dedicated-desk": "Dedicated desks in DHA Phase 5, Lahore",
+    "pricing": "Coworking prices in DHA Phase 5, Lahore",
+}
+
+
+def label_h1(path, body):
+    """The small label above the hero headline becomes the keyword H1; the headline keeps its look as a <p>."""
+    kw = KEYWORD_H1.get(path)
+    if not kw:
+        return body
+    i = body.index('<h1 class="d"')
+    j = body.index("</h1>", i)
+    body = body[:i] + '<p class="d"' + body[i + len('<h1 class="d"'):j] + "</p>" + body[j + 5:]
+    e = body.rindex('<div class="m"', 0, i)
+    end = body.index("</div>", e)
+    label = body[e:end]
+    m = re.search(r'<span style="([^"]*)">[^<]*</span>$', label)
+    if m:
+        label = label[:m.start()] + f'<h1 style="margin: 0; font: inherit; {m.group(1)}">{kw}</h1>'
+    else:
+        label = re.sub(r">([^<>]*)$", f'><h1 style="margin: 0; font: inherit; color: inherit">{kw}</h1>', label)
+    return body[:e] + label + body[end:]
+
+
+def keyword_h1(body):
+    """Homepage: the keyword is the H1 (the small label); the slogan stays big but becomes a <p>."""
+    body = must_replace(body, '<h1 class="d"', '<p class="d"', "Main")
+    i = body.index('<p class="d"')
+    j = body.index("</h1>", i)
+    body = body[:j] + "</p>" + body[j + 5:]
+    body = re.sub(r'(</span>)Coworking in DHA, Lahore(</div>)', r'\1<h1 style="margin: 0; font: inherit">Coworking space in DHA Phase 5, Lahore</h1>\2', body, count=1)
+    if "<h1 style" not in body:
+        raise SystemExit("[Main] keyword H1 label not found")
+    return body
+
+
 # ---------- heads ----------
 
 def live_head(path):
-    f = SITE / path / "index.html" if path else SITE / "index.html"
-    s = f.read_text()
+    """Head of the page as it is live (origin/main), so reruns never feed on our own output."""
+    s = live_original(path)
     h = s[s.index("<head>") + 6:s.index("</head>")]
     h = re.sub(r"<style>.*?</style>", "", h, flags=re.S)
     h = re.sub(r'<link[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>\s*', "", h)
@@ -619,6 +792,10 @@ def main():
             body = drop_quotes(body)
         elif name == "About":
             body = drop_team(body)
+        if name == "Main":
+            body = keyword_h1(body)
+        body = label_h1(path, body)
+        body = add_live_copy(path, body)
         if path in NEW_HEADS:
             head, analytics = new_head(path, *NEW_HEADS[path]), home_analytics
         else:
@@ -628,9 +805,16 @@ def main():
     fonts, css, tmpl = read_design("BlogPost")
     tmpl = common("BlogPost", tmpl)
     bodies = json.loads((DATA / "blog-bodies.json").read_text())
-    for post in blog_posts():
+    _, _, blog_design = read_design("Blog")
+    blog_design = common("Blog", blog_design)
+    first = blog_design.index("<article")
+    card_tmpl = blog_design[first:blog_design.index("</article>", first) + len("</article>")]
+    posts = blog_posts()
+    for post in posts:
         head, analytics = live_head(f"blog/{post['slug']}")
-        body = build_post(tmpl, post, bodies[post["slug"]])
+        same = [p for p in posts if p is not post and p["category"] == post["category"]]
+        rest = [p for p in posts if p is not post and p not in same]
+        body = build_post(tmpl, post, bodies[post["slug"]], (same + rest)[:3], card_tmpl)
         write(f"blog/{post['slug']}", page(head, fonts, css, body, [analytics or home_analytics]))
 
 
