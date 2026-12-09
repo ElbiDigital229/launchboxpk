@@ -173,7 +173,16 @@ html{-webkit-text-size-adjust:100%}
 .prose th,.prose td{border-bottom:1px solid #DDD7C8;padding:10px 12px;text-align:left}
 .lb-note{margin:0;font-size:15px;color:#55615A}.lb-note a{color:#2A6B4A}
 .lb-sent[hidden]{display:none!important}
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:50;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.18),0 10px 28px rgba(37,211,102,.35);transition:transform .2s ease}
+.wa-float:hover{transform:scale(1.06)}
+@media (max-width:720px){.wa-float{right:16px;bottom:16px;width:54px;height:54px}}
+@media print{.wa-float{display:none}}
 """
+
+# Same floating WhatsApp button as the live site (the click tracker counts it as whatsapp_click).
+WA_FLOAT = """<a class="wa-float" href="https://wa.me/923070555515" target="_blank" rel="noopener" aria-label="Chat with Launchbox on WhatsApp">
+<svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27l1.8-5.4A11.5 11.5 0 1 1 11 25.6z"/><path d="M12.2 10.6c.4-.4 1-.4 1.3.1l1.1 2c.2.4.1.9-.2 1.2l-.6.6c.6 1.5 1.8 2.7 3.3 3.3l.6-.6c.3-.3.8-.4 1.2-.2l2 1.1c.5.3.5.9.1 1.3l-.8.8c-.7.7-1.8.9-2.7.5a11 11 0 0 1-5.9-5.9c-.4-.9-.2-2 .5-2.7z" fill="#fff" stroke="none"/></svg>
+</a>"""
 
 ENQUIRY_JS = """<script>
 document.querySelectorAll('form.lb-enquiry').forEach(function (form) {
@@ -283,10 +292,52 @@ def common(name, body):
              '<a href="/pricing" style="padding: 9px 0; color: #FFFFFF">All prices</a></div>\n</div>\n'
              '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top')
     body = must_replace(body, '</div>\n<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top', areas, name)
+    body = tighten(body)
     # 7 footer columns instead of 6: let them sit on one row at desktop width
     body = must_replace(body, 'grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px 32px; font-size: 16px',
                         'grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 32px 28px; font-size: 16px', name)
     return body
+
+
+# The canvas is airy: most sections fill a laptop screen on their own. Scale the
+# vertical rhythm down so two or three sections share a viewport.
+TIGHT = {"padding": 0.55, "margin-top": 0.6, "gap": 0.65, "font-size": 0.82, "height": 0.8}
+
+
+def _scale_px(val, f, floor):
+    def one(m):
+        n = float(m.group(1))
+        if abs(n) < floor:
+            return m.group(0)
+        return f"{round(n * f)}px"
+    return re.sub(r"(-?\d+(?:\.\d+)?)px", one, val)
+
+
+def _scale_vw(val, f):
+    return re.sub(r"(-?\d+(?:\.\d+)?)vw", lambda m: f"{round(float(m.group(1)) * f, 2)}vw", val)
+
+
+def tighten(body):
+    def decl(m):
+        prop, val = m.group(1), m.group(2)
+        key = "padding" if prop.startswith("padding") else prop
+        f = TIGHT.get(key)
+        if not f:
+            return m.group(0)
+        if key == "font-size":
+            big = re.search(r"clamp\([^)]*,\s*(\d+)px\)", val)
+            if not big or int(big.group(1)) < 60:  # only display headings
+                return m.group(0)
+            return f"{prop}: {_scale_vw(_scale_px(val, f, 0), f)}"
+        if key == "height" and "clamp(" not in val:
+            return m.group(0)
+        # side padding uses max(20px, calc(50% - 620px)): leave the horizontal gutter alone
+        val = re.sub(r"max\(20px, calc\(50% - 620px\)\)", "§GUTTER§", val)
+        val = _scale_vw(_scale_px(val, f, 40), f)
+        return f"{prop}: {val.replace('§GUTTER§', 'max(20px, calc(50% - 620px))')}"
+    return re.sub(r'style="([^"]*)"',
+                  lambda s: 'style="' + re.sub(r"(padding(?:-top|-bottom)?|margin-top|gap|font-size|height):\s*([^;]+)", decl, s.group(1)) + '"',
+                  body)
 
 
 def forms(name, body, plan):
@@ -456,7 +507,7 @@ def page(head, fonts, css, body, scripts):
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
             + fonts + "\n<style>" + css.strip() + EXTRA_CSS + "</style>\n</head>\n<body>\n"
-            + body + "\n" + "\n".join(x for x in scripts if x) + "\n</body>\n</html>\n")
+            + body + "\n" + WA_FLOAT + "\n" + "\n".join(x for x in scripts if x) + "\n</body>\n</html>\n")
 
 
 def write(path, text):
