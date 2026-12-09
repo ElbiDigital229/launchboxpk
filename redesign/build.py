@@ -714,7 +714,13 @@ def live_head(path):
 
 def new_head(path, title, desc):
     h, _ = live_head("about")
-    h = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', "", h, flags=re.S)
+    def keep(m):  # keep the shared LocalBusiness block, drop About's breadcrumb
+        return m.group(0) if '"LocalBusiness"' in m.group(1) else ""
+    h = re.sub(r'<script type="application/ld\+json">(.*?)</script>\s*', keep, h, flags=re.S)
+    crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE}/"},
+        {"@type": "ListItem", "position": 2, "name": title.split(":")[0].split("|")[0].strip(), "item": f"{BASE}/{path}"}]}
+    h += '\n<script type="application/ld+json">' + json.dumps(crumb) + "</script>"
     h = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", h)
     h = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m.group(1) + html.escape(desc), h)
     h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(title), h)
@@ -742,7 +748,27 @@ def sync_faq_schema(head, body):
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', swap, head, flags=re.S)
 
 
+CLARITY_ID = "zqf7qoaaid"  # Microsoft Clarity project "Launchbox" (created 9 Dec 2026)
+CLARITY = ('<script data-lb="clarity">(function(){var h=location.hostname;if(h!=="www.launchboxpk.com"&&h!=="launchboxpk.com")return;'
+           '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+           't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;'
+           'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","' + CLARITY_ID + '");})();</script>')
+
+
+def add_clarity_everywhere():
+    """Old-look pages aren't rebuilt here; give them the Clarity tag too (idempotent)."""
+    n = 0
+    for f in SITE.rglob("*.html"):
+        s = f.read_text()
+        if 'data-lb="clarity"' in s or "<head>" not in s:
+            continue
+        f.write_text(s.replace("<head>", "<head>\n" + CLARITY, 1))
+        n += 1
+    print(f"  Clarity tag added to {n} other pages")
+
+
 def page(head, fonts, css, body, scripts):
+    head = CLARITY + "\n" + head
     head = sync_faq_schema(head, body)
     head = re.sub(r'<meta name="viewport"[^>]*>\s*', "", head)
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n" + head + "\n"
@@ -816,6 +842,7 @@ def main():
         rest = [p for p in posts if p is not post and p not in same]
         body = build_post(tmpl, post, bodies[post["slug"]], (same + rest)[:3], card_tmpl)
         write(f"blog/{post['slug']}", page(head, fonts, css, body, [analytics or home_analytics]))
+    add_clarity_everywhere()
 
 
 if __name__ == "__main__":
