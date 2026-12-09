@@ -107,6 +107,7 @@ FIXES = [
 PAGE_FIXES = {
     "Main": [
         (">Open all night<", ">Private cabins<"),
+        ('<a href="#pricing" style="background: #FFFFFF; padding: 22px 24px', '<a href="/day-pass" style="background: #FFFFFF; padding: 22px 24px'),
         ("The door opens at <span", "Cabin teams get in at <span"),
         ("Members get in around the clock,", "Private cabin teams get in around the clock,"),
         (">24-hour access<", ">24/7 for cabins<"),
@@ -292,6 +293,11 @@ def common(name, body):
              '<a href="/pricing" style="padding: 9px 0; color: #FFFFFF">All prices</a></div>\n</div>\n'
              '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top')
     body = must_replace(body, '</div>\n<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top', areas, name)
+    # live nav/footer pages the canvas has no slot for: keep them linked from every page
+    body = must_replace(body, '<div class="m" style="color: #9DC7A6; padding-bottom: 8px">Spaces</div>',
+                        '<div class="m" style="color: #9DC7A6; padding-bottom: 8px">Spaces</div><a href="/day-pass" style="padding: 9px 0; color: #FFFFFF">Day pass</a>', name)
+    body = must_replace(body, '<a href="/careers" style="padding: 9px 0; color: #FFFFFF">Careers</a>',
+                        '<a href="/careers" style="padding: 9px 0; color: #FFFFFF">Careers</a><a href="/our-community" style="padding: 9px 0; color: #FFFFFF">Community</a><a href="/services" style="padding: 9px 0; color: #FFFFFF">Services</a>', name)
     body = tighten(body)
     # 7 footer columns instead of 6: let them sit on one row at desktop width
     body = must_replace(body, 'grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px 32px; font-size: 16px',
